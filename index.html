@@ -351,7 +351,7 @@ textarea{min-height:90px;resize:vertical}
     <div class="mobile-history-head">
       <h3>History</h3>
       <div class="mobile-history-actions">
-        <button class="pill-btn" id="mobileCleanupBtn" style="font-size:12px;padding:6px 10px">🧹 Clean</button>
+        <button class="pill-btn" id="mobileCleanupBtn" style="display:none;font-size:12px;padding:6px 10px">🧹 Clean</button>
         <button class="pill-btn" id="mobileMigrateWorkoutsBtn" style="font-size:12px;padding:6px 10px">🏋️ Split</button>
         <button class="pill-btn primary" id="mobileHistoryAddBtn" style="font-size:12px;padding:6px 12px">+ Add</button>
       </div>
@@ -382,7 +382,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v50</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v51</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -473,7 +473,7 @@ textarea{min-height:90px;resize:vertical}
       <div class="section-title">
         <h3>History</h3>
         <div style="display:flex;gap:8px">
-          <button id="cleanupBtn" class="pill-btn">🧹 Remove Garmin duplicates</button>
+          <button id="cleanupBtn" class="pill-btn" style="display:none">🧹 Remove Garmin duplicates</button>
           <button id="migrateWorkoutsBtn" class="pill-btn">🏋️ Split workouts</button>
           <button id="historyAddBtn" class="pill-btn primary">+ Add entry</button>
         </div>
@@ -826,14 +826,14 @@ function setActiveUser(user){
   loadGarminForUser(user).then(()=>{computeBaselines();renderAll();});
 }
 async function loadGarminForUser(user){
-  try{const r=await fetch(GARMIN_PATHS[user]||GARMIN_PATHS.Kelli,{cache:'no-store'});if(!r.ok)throw 0;garminHistory=await r.json();}catch{garminHistory=[];}
+  garminHistory=[];compareGarminHistory=[];return;
   if(compareMode){const other=USERS.find(u=>u!==user);try{const r=await fetch(GARMIN_PATHS[other]||'',{cache:'no-store'});if(!r.ok)throw 0;compareGarminHistory=await r.json();}catch{compareGarminHistory=[];}}
 }
 function toggleCompare(){
   compareMode=!compareMode;
   const other=USERS.find(u=>u!==activeUser);
   document.querySelectorAll('.compare-toggle').forEach(b=>{b.innerHTML=`<span class="compare-dot"></span> ${compareMode?'Hide':'Compare'} ${other}`;b.classList.toggle('on',compareMode);});
-  if(compareMode){fetch(GARMIN_PATHS[other]||'',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{compareGarminHistory=d;renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();}).catch(()=>{compareGarminHistory=[];renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();});}
+  if(false){fetch(GARMIN_PATHS[other]||'',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{compareGarminHistory=d;renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();}).catch(()=>{compareGarminHistory=[];renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();});}
   else{compareGarminHistory=[];renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();}
 }
 
@@ -906,14 +906,13 @@ function statsItems(){
   return[
     {label:'This week 🔥',val:`${tw}/${saunaWeeklyGoal()}`,cls:tw>=saunaWeeklyGoal()?'goal-met':tw>=saunaWeeklyGoal()-1?'goal-close':''},
     {label:'Last week',val:`${lw}/${saunaWeeklyGoal()}`,cls:lw>=saunaWeeklyGoal()?'goal-met':''},
-    {label:'Total sessions',val:total,cls:''},
-    {label:'Avg sleep · 30d',val:avgSleep,cls:sleepCls},
-    {label:'Avg HRV · 30d',val:avgHrv,cls:hrvCls}
+    {label:'Total sessions',val:total,cls:''}
   ];
 }
 function renderStats(){document.getElementById('desktopStats').innerHTML=statsItems().map(({label,val,cls})=>`<div class="stat ${cls}">${label}<b>${val}</b></div>`).join('');document.getElementById('mobileStats').innerHTML=statsItems().map(({label,val,cls})=>`<div class="mobile-stat ${cls}"><div class="ms-label">${label}</div><div class="ms-value">${val}</div></div>`).join('');}
 function baselineItems(){if(activeUser==='Elliott')return[];const bv=baselineValues;return[{label:'Sleep',value:bv.sleepScore!=null?Math.round(bv.sleepScore):'—'},{label:'HRV',value:bv.hrvTypicalLow!=null?`${Math.round(bv.hrvTypicalLow)}–${Math.round(bv.hrvTypicalHigh)}`:'—'}];}
 function renderBaselines(){
+  {const dc0=document.getElementById('desktopBaselineCard');if(dc0)dc0.style.display='none';const mb0=document.querySelector('.mobile-baselines');if(mb0)mb0.style.display='none';return;}
   const fmtD=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
   const label=baselineRange.start?`Pre-sauna · ${fmtD(baselineRange.start)} – ${fmtD(baselineRange.end)}`:'No Garmin data';
   const items=baselineItems();
@@ -1681,8 +1680,7 @@ window.addEventListener('resize',()=>{renderDesktopCharts();if(document.getEleme
 // ─── Init ─────────────────────────────────────────────────────────────────────
 async function init(){
   prEntries=loadPREntries();
-  const path=GARMIN_PATHS[activeUser]||GARMIN_PATHS.Kelli;
-  try{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw 0;garminHistory=await r.json();}catch{garminHistory=[];}
+  garminHistory=[];
   computeBaselines();
   try{allEntries=await sbFetchAll();if(!allEntries.length){const local=loadLocalFallback();migrateEntries(local);for(const e of local)await sbUpsert(e);allEntries=local;}}
   catch(err){console.warn('Supabase unavailable:',err);allEntries=loadLocalFallback();migrateEntries(allEntries);}
