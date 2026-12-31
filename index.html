@@ -299,6 +299,7 @@ textarea{min-height:90px;resize:vertical}
     <div id="mobilePRCounterCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileBootcampCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileSaunaCard" style="background:#fff;border-bottom:1px solid var(--border)"></div>
+    <div id="mobileWorkoutCard" style="background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileTodaySlots"></div>
   </div>
   <div class="mobile-tab" id="mobileCharts">
@@ -383,7 +384,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v52</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v53</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -416,6 +417,7 @@ textarea{min-height:90px;resize:vertical}
     <div id="desktopPRCounterCard" style="display:none"></div>
     <div id="desktopBootcampCard" style="display:none"></div>
     <div id="desktopSaunaCard"></div>
+    <div id="desktopWorkoutCard"></div>
     <div class="card">
       <div class="today-grid" id="todayGrid"></div>
     </div>
@@ -1154,7 +1156,93 @@ function pastSaunaYearsHtml(){
   return Array.from(yrs).sort((a,b)=>b-a).map(y=>saunaYearSummaryHtml(y,true,false)).join('');
 }
 
+
+// ─── Workouts over time (Elliott) ─────────────────────────────────────────────
+let woMode='weekly';
+function setWoMode(m){woMode=m;renderBootcampGoal();}
+window.setWoMode=setWoMode;
+function workoutGoal(){let v=NaN;try{v=parseInt(localStorage.getItem('srt-workout-goal-'+activeUser));}catch(e){}return v>=1&&v<=14?v:3;}
+function adjustWorkoutGoal(d){const g=Math.min(14,Math.max(1,workoutGoal()+d));try{localStorage.setItem('srt-workout-goal-'+activeUser,String(g));}catch(e){}renderAll();}
+window.adjustWorkoutGoal=adjustWorkoutGoal;
+function workoutItems(){
+  const out=[];
+  entries.filter(e=>e.entryType==='workout'&&e.workouts).forEach(e=>{
+    const list=Array.isArray(e.workouts)?e.workouts:String(e.workouts).split(',').map(x=>x.trim()).filter(Boolean);
+    list.forEach(t=>out.push({date:e.date,type:t}));
+  });
+  return out;
+}
+function woWeeksForYear(year){
+  const items=workoutItems();if(!items.length)return[];
+  const goal=workoutGoal();
+  const first=items.map(i=>i.date).sort()[0];
+  const st=new Date(first+'T12:00:00');while(st.getDay()!==1)st.setDate(st.getDate()+1);
+  const todayS=localDateStr(new Date()),yS=year+'-01-01',yE=year+'-12-31';
+  const mon=new Date(st);const weeks=[];
+  while(true){
+    const ws=localDateStr(mon);const sun=new Date(mon);sun.setDate(mon.getDate()+6);const we=localDateStr(sun);
+    if(ws>todayS||ws>yE)break;
+    if(we>=yS){const c=items.filter(i=>i.date>=ws&&i.date<=we).length;weeks.push({ws,we,count:c,done:we<todayS});}
+    mon.setDate(mon.getDate()+7);
+  }
+  return weeks;
+}
+function woMonthSvg(year){
+  const items=workoutItems().filter(i=>i.date.startsWith(String(year)));const goal=workoutGoal();
+  const MONTHS=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const counts=Array(12).fill(0);items.forEach(i=>counts[parseInt(i.date.slice(5,7))-1]++);
+  const all=workoutItems().map(i=>i.date).sort();const startD=new Date((all[0]||year+'-01-01')+'T12:00:00');
+  const poss=counts.map((c,m)=>{const dim=new Date(year,m+1,0).getDate();let days=dim;
+    if(year<startD.getFullYear()||(year===startD.getFullYear()&&m<startD.getMonth()))return 0;
+    if(year===startD.getFullYear()&&m===startD.getMonth())days=dim-startD.getDate()+1;
+    return Math.round(goal*days/7);});
+  const nowM=year<CUR_YEAR?12:year>CUR_YEAR?-1:new Date().getMonth();
+  const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  const maxV=Math.max(1,...poss,...counts);const slot=pW/12,barW=Math.floor(slot*0.6);
+  let out=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`;
+  counts.forEach((c,m)=>{
+    const x=L+m*slot+slot/2;const pH2=(poss[m]/maxV)*pH,cH=(c/maxV)*pH;const active=m<=nowM;
+    if(poss[m]>0)out+=`<rect x="${x-barW/2}" y="${T+pH-pH2}" width="${barW}" height="${pH2}" fill="#e6deea" rx="2"/>`;
+    const fill=(poss[m]>0&&c>=poss[m])?'#2f6f73':(active?'var(--user-primary)':'#d0c4d8');
+    if(c>0)out+=`<rect x="${x-barW/2}" y="${T+pH-cH}" width="${barW}" height="${cH}" fill="${fill}" rx="2" style="fill:${fill}"/><text x="${x}" y="${T+pH-4}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">${c}</text>`;
+    out+=`<text x="${x}" y="${T+pH-Math.max(pH2,cH)-3}" text-anchor="middle" font-size="8" fill="#9a8fa1">${poss[m]||''}</text>`;
+    out+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="${active?'#6f6277':'#c0b8c8'}">${MONTHS[m]}</text>`;
+  });
+  return out+'</svg>';
+}
+function workoutYearHtml(year,isFinal,isMobile){
+  const weeks=woWeeksForYear(year);const goal=workoutGoal();
+  const done=weeks.filter(w=>w.done);const hit=done.filter(w=>w.count>=goal).length;
+  let streak=0;for(let i=done.length-1;i>=0;i--){if(done[i].count>=goal)streak++;else break;}
+  const cur=weeks.find(w=>!w.done);if(cur&&cur.count>=goal)streak++;
+  const items=workoutItems().filter(i=>i.date.startsWith(String(year)));
+  const total=items.length;const avg=weeks.length?(total/weeks.length).toFixed(1):'0';
+  const byType={};items.forEach(i=>byType[i.type]=(byType[i.type]||0)+1);
+  const types=Object.entries(byType).sort((a,b)=>b[1]-a[1]);
+  const maxT=types.length?types[0][1]:1;
+  const typeRows=types.length?`<div class="bootcamp-monthly-title" style="margin-top:12px">By activity</div>`+types.map(([t,c])=>`<div style="display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:8px;margin:4px 0;font-size:12px"><span>${t}</span><span style="background:#e6deea;border-radius:6px;height:8px;display:block"><span style="display:block;height:8px;border-radius:6px;background:var(--user-primary);width:${Math.round(c/maxT*100)}%"></span></span><b style="text-align:right">${c}</b></div>`).join(''):'';
+  const stats=`<div class="bootcamp-stats" style="grid-template-columns:repeat(${isFinal?3:4},1fr)">
+    <div class="bootcamp-stat"><div class="bs-val">${total}</div><div class="bs-lbl">Workouts</div></div>
+    <div class="bootcamp-stat"><div class="bs-val">${avg}</div><div class="bs-lbl">Avg / week</div></div>
+    <div class="bootcamp-stat"><div class="bs-val">${hit}/${done.length}</div><div class="bs-lbl">Weeks at goal</div></div>
+    ${isFinal?'':`<div class="bootcamp-stat"><div class="bs-val">${streak}</div><div class="bs-lbl">Week streak</div></div>`}
+  </div>`;
+  const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${woMode==='weekly'?' primary':''}" onclick="setWoMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${woMode==='monthly'?' primary':''}" onclick="setWoMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustWorkoutGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustWorkoutGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
+  const useWeekly=!isFinal&&woMode==='weekly';
+  const chart=`<div class="bootcamp-monthly-title">${useWeekly?`Last 12 weeks · goal ${goal}/wk`:`Workouts per month · goal ${goal}/wk`}</div>${useWeekly?saunaWeekSvg(weeks,goal):woMonthSvg(year)}`;
+  const badge=isFinal?`${hit} of ${done.length} weeks`:(streak>0?`${streak}-week streak 💪`:'Workouts');
+  const inner=`<div class="bootcamp-header"><h3>🏋️ Workouts ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}${typeRows}`;
+  if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
+  return isMobile?`<div style="padding:14px 16px">${inner}</div>`:`<div class="bootcamp-card">${inner}</div>`;
+}
+function pastWorkoutYearsHtml(){
+  if(activeUser!=='Elliott')return'';
+  const yrs=new Set();workoutItems().forEach(i=>{const y=parseInt(i.date.slice(0,4));if(y<CUR_YEAR)yrs.add(y);});
+  return Array.from(yrs).sort((a,b)=>b-a).map(y=>workoutYearHtml(y,true,false)).join('');
+}
+
 function renderBootcampGoal(){
+  {const wd=document.getElementById('desktopWorkoutCard'),wm=document.getElementById('mobileWorkoutCard');const sw=activeUser==='Elliott';if(wd){wd.style.display=sw?'':'none';wd.innerHTML=sw?workoutYearHtml(CUR_YEAR,false,false):'';}if(wm){wm.style.display=sw?'':'none';wm.innerHTML=sw?workoutYearHtml(CUR_YEAR,false,true):'';}}
   {const sd=document.getElementById('desktopSaunaCard'),sm=document.getElementById('mobileSaunaCard');if(sd)sd.innerHTML=saunaYearSummaryHtml(CUR_YEAR,false,false);if(sm)sm.innerHTML=saunaYearSummaryHtml(CUR_YEAR,false,true);}
   const dc=document.getElementById('desktopBootcampCard');
   const mc=document.getElementById('mobileBootcampCard');
@@ -1217,7 +1305,7 @@ function renderMobileToday(){renderBootcampGoal();const todayPRs=prEntries.filte
 
 // ─── History ──────────────────────────────────────────────────────────────────
 function historyItemsHtml(isMobile=false){if(!entries.length)return'<div style="font-size:13px;color:var(--muted);padding:12px">No entries yet.</div>';const byDate=new Map();sortedDesc().forEach(e=>{if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e);});return Array.from(byDate.entries()).map(([date,dayEntries])=>{const eHtml=dayEntries.map(entry=>{const type=entry.entryType||'morning',icon=type==='morning'?'🌅':type==='sauna'?'🔥':type==='workout'?'🏋️':'🌙',lbl=type==='morning'?'Morning':type==='sauna'?'Sauna':type==='workout'?'Workout':'Bedtime';const m=[];if(activeUser==='Elliott'){if(!isBlank(entry.sleepDuration))m.push(`😴 ${fmtMins(entry.sleepDuration)}`);if(!isBlank(entry.sleepDeep))m.push(`🌑 ${fmtMins(entry.sleepDeep)} deep`);}else{if(!isBlank(entry.sleepScore))m.push(`😴 ${entry.sleepScore}`);if(!isBlank(entry.hrv))m.push(`📉 ${entry.hrv}`);}if(!isBlank(entry.restingHr))m.push(`❤️ ${entry.restingHr}`);if(!isBlank(entry.bodyBattery))m.push(`🔋 ${entry.bodyBattery}`);if(!isBlank(entry.respiration))m.push(`🫁 ${entry.respiration}`);if(!isBlank(entry.pulseOx))m.push(`🩸 ${entry.pulseOx}%`);if(!isBlank(entry.weight))m.push(`⚖️ ${entry.weight}`);if(!isBlank(entry.energy))m.push(`⚡ ${entry.energy}`);if(!isBlank(entry.stress))m.push(`🧠 ${entry.stress}`);if(!isBlank(entry.muscleSoreness))m.push(`💪 ${entry.muscleSoreness}`);if(!isBlank(entry.jointSoreness))m.push(`🦴 ${entry.jointSoreness}`);if(!isBlank(entry.saunaMinutes))m.push(`🔥 ${entry.saunaMinutes}m`);if(!isBlank(entry.saunaTemp))m.push(`🌡️ ${entry.saunaTemp}°F`);if(entry.redLightUsed)m.push('🔴');if(entry.workouts)m.push(`🏃 ${entry.workouts}`);if(!isBlank(entry.cyclingMiles))m.push(`🚴 ${entry.cyclingMiles}mi`);const btns=`<div style="display:flex;gap:6px"><button class="history-btn-edit" onclick="startEdit('${entry.id}')">Edit</button><button class="history-btn-delete" onclick="removeEntry('${entry.id}')">Delete</button></div>`;if(isMobile)return`<div class="mobile-history-entry"><div class="mobile-history-type"><span>${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="mobile-history-metrics history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="mobile-history-note history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;return`<div class="history-entry"><div class="history-entry-head"><span class="history-entry-type">${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}).join('');if(isMobile)return`<div class="mobile-history-item"><div class="mobile-history-date">${shortDate(date)}</div>${eHtml}</div>`;return`<div class="history-item"><div class="history-date">${longDate(date)}</div>${eHtml}</div>`;}).join('');}
-function renderHistory(){const py=pastBootcampYearsHtml()+pastSaunaYearsHtml();document.getElementById('historyList').innerHTML=py+historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=(py?`<div style="padding:12px 16px 0">${py}</div>`:'')+historyItemsHtml(true);}
+function renderHistory(){const py=pastBootcampYearsHtml()+pastSaunaYearsHtml()+pastWorkoutYearsHtml();document.getElementById('historyList').innerHTML=py+historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=(py?`<div style="padding:12px 16px 0">${py}</div>`:'')+historyItemsHtml(true);}
 
 // ─── Charts ───────────────────────────────────────────────────────────────────
 function filterByRange(rows,range){if(range==='all'||!rows.length)return rows;const cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));return rows.filter(r=>new Date(r.date.slice(0,10)+'T12:00:00')>=cutoff);}
