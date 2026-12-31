@@ -20,7 +20,7 @@ body.user-elliott{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overscroll-behavior:none}
 button{touch-action:manipulation;cursor:pointer;font:inherit}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(60,47,70,.05)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(60,47,70,.11),0 1px 3px rgba(60,47,70,.06)}
 h3{margin:0}
 .pill-btn{border:1px solid var(--border);border-radius:999px;background:#fff;padding:8px 12px;color:var(--text)}
 .pill-btn.primary{background:var(--user-primary);color:#fff;border-color:var(--user-primary)}
@@ -100,13 +100,13 @@ textarea{min-height:90px;resize:vertical}
 .pr-result-type-chip{border:1px solid var(--border);border-radius:999px;padding:8px 14px;background:#fff;color:var(--text);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 .pr-result-type-chip.selected{background:var(--user-primary);color:#fff;border-color:var(--user-primary)}
 
-.bootcamp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(60,47,70,.05)}
+.bootcamp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(60,47,70,.11),0 1px 3px rgba(60,47,70,.06)}
 .bootcamp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .bootcamp-header h3{margin:0;font-size:16px}
 .bootcamp-pace-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .bootcamp-pace-badge.good{background:#eef8f5;color:var(--good)}.bootcamp-pace-badge.warn{background:#fef9ec;color:#a07828}.bootcamp-pace-badge.low{background:#fbf0f3;color:var(--bad)}
 .bootcamp-progress-wrap{margin-bottom:12px}
-.bootcamp-bar-track{position:relative;height:16px;background:#f0ebf4;border-radius:999px;overflow:visible;margin-bottom:6px}
+.bootcamp-bar-track{position:relative;height:16px;background:#f0ebf4;border-radius:999px;overflow:visible;margin-bottom:22px}
 .bootcamp-bar-fill{height:100%;border-radius:999px;transition:width .4s}
 .bootcamp-bar-fill.good{background:var(--teal)}.bootcamp-bar-fill.warn{background:#d4a030}.bootcamp-bar-fill.low{background:var(--rose)}
 .bootcamp-marker{position:absolute;top:-4px;width:3px;height:24px;border-radius:2px;background:#6f3f74;opacity:.5}
@@ -260,6 +260,13 @@ textarea{min-height:90px;resize:vertical}
   .mobile-history-type{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
   .mobile-history-metrics{display:flex;flex-wrap:wrap;gap:5px}
   .mobile-history-note{font-size:12px;color:var(--muted);line-height:1.35;margin-top:6px}
+  /* card separation (v55) */
+  .mobile-wrap{background:#ece6f0;min-height:100vh}
+  .mobile-summary,.mobile-recovery,.mobile-today-slot,#mobilePRCounterCard,#mobileBootcampCard,#mobileSaunaCard,#mobileWorkoutCard{background:#fff!important;border:1px solid rgba(60,47,70,.10)!important;border-top:5px solid var(--user-primary)!important;border-radius:14px;margin:16px 12px 0!important;box-shadow:0 6px 18px rgba(60,47,70,.20),0 1px 4px rgba(60,47,70,.10)}
+  #mobilePRCounterCard .pr-counter-card{border:none;box-shadow:none;padding:14px 16px;margin:0}
+  #mobileTodaySlots{padding-bottom:16px}
+  .mobile-history-item{margin:14px 12px 0;border:1px solid rgba(60,47,70,.10);border-left:5px solid var(--user-primary);border-radius:12px;box-shadow:0 4px 14px rgba(60,47,70,.16)}
+  .mobile-history-list{padding-bottom:16px}
   .mobile-nav{display:flex;flex-direction:row;align-items:stretch;position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:#fff;border-top:1px solid var(--border);z-index:200}
   .mobile-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;background:transparent;color:var(--muted);font-size:10px;font-weight:600;gap:2px;padding:4px 2px;min-width:0}
   .mobile-nav-btn .nav-icon{font-size:22px;line-height:1}
@@ -384,7 +391,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v54</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v57</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -1107,7 +1114,7 @@ function weekGridHtml(weeks,goal,dayCount){
 }
 
 function saunaWeekSvg(weeks,goal){
-  const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  const W=320,H=124,L=8,R=8,T=18,B=38,pW=W-L-R,pH=H-T-B;
   const last=weeks.slice(-12);const maxV=Math.max(goal,7,...last.map(w=>w.count));
   const slot=pW/12,barW=Math.floor(slot*0.6);
   let out=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`;
@@ -1120,8 +1127,11 @@ function saunaWeekSvg(weeks,goal){
     const fill=met?'#2f6f73':(w.done?'var(--user-primary)':'#d0c4d8');
     out+=`<rect x="${x-barW/2}" y="${T+pH-Math.max(h,1)}" width="${barW}" height="${Math.max(h,1)}" fill="${fill}" rx="2" style="fill:${fill}"/>`;
     out+=`<text x="${x}" y="${T+pH-Math.max(h,1)-3}" text-anchor="middle" font-size="8" font-weight="700" fill="#6f6277">${w.count}</text>`;
-    const lbl=new Date(w.ws+'T12:00:00').toLocaleDateString('en-US',{month:'numeric',day:'numeric'});
-    out+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="7" fill="#9a8fa1">${lbl}</text>`;
+    const lbl=new Date(w.ws+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const ago=last.length-1-i;
+    const agoTxt=ago===0?'now':ago+'w';
+    out+=`<text x="${x}" y="${H-21}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#6f6277">${agoTxt}</text>`;
+    out+=`<text x="${x}" y="${H-10}" text-anchor="middle" font-size="7" fill="#9a8fa1">${lbl}</text>`;
   });
   return out+'</svg>';
 }
@@ -1164,8 +1174,8 @@ function saunaYearSummaryHtml(year,isFinal,isMobile){
   </div>`;
   const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${saunaMode==='weekly'?' primary':''}" onclick="setSaunaMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${saunaMode==='monthly'?' primary':''}" onclick="setSaunaMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustSaunaGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustSaunaGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
   const useWeekly=!isFinal&&saunaMode==='weekly';
-  const title=useWeekly?`Last 10 weeks · goal ${goal}/wk`:`Sessions per month · goal ${goal}/wk`;
-  const chart=`<div class="bootcamp-monthly-title">${title}</div>${useWeekly?weekGridHtml(weeks,goal,d=>saunaAllDates().has(d)?1:0):saunaMonthSvg(year)}`;
+  const title=useWeekly?`Last 12 weeks · goal ${goal}/wk · 3w = 3 weeks ago`:`Sessions per month · goal ${goal}/wk`;
+  const chart=`<div class="bootcamp-monthly-title">${title}</div>${useWeekly?saunaWeekSvg(weeks,goal):saunaMonthSvg(year)}`;
   const badge=isFinal?`${hit} of ${doneWeeks.length} weeks`:(streak>0?`${streak}-week streak 🔥`:'Sauna');
   const inner=`<div class="bootcamp-header"><h3>🔥 Sauna ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}`;
   if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
@@ -1249,7 +1259,7 @@ function workoutYearHtml(year,isFinal,isMobile){
   </div>`;
   const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${woMode==='weekly'?' primary':''}" onclick="setWoMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${woMode==='monthly'?' primary':''}" onclick="setWoMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustWorkoutGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustWorkoutGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
   const useWeekly=!isFinal&&woMode==='weekly';
-  const chart=`<div class="bootcamp-monthly-title">${useWeekly?`Last 10 weeks · goal ${goal}/wk`:`Workouts per month · goal ${goal}/wk`}</div>${useWeekly?weekGridHtml(weeks,goal,(()=>{const m={};workoutItems().forEach(i=>m[i.date]=(m[i.date]||0)+1);return d=>m[d]||0;})()):woMonthSvg(year)}`;
+  const chart=`<div class="bootcamp-monthly-title">${useWeekly?`Last 12 weeks · goal ${goal}/wk · 3w = 3 weeks ago`:`Workouts per month · goal ${goal}/wk`}</div>${useWeekly?saunaWeekSvg(weeks,goal):woMonthSvg(year)}`;
   const badge=isFinal?`${hit} of ${done.length} weeks`:(streak>0?`${streak}-week streak 💪`:'Workouts');
   const inner=`<div class="bootcamp-header"><h3>🏋️ Workouts ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}${typeRows}`;
   if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
@@ -1272,7 +1282,7 @@ function renderBootcampGoal(){
   if(dc){dc.style.display=show?'':'none';if(show)dc.innerHTML=bootcampCardHtml(false);}
   if(mc){mc.style.display=show?'':'none';if(show)mc.innerHTML=bootcampCardHtml(true);}
   if(dcPR){dcPR.style.display=show?'':'none';if(show)dcPR.innerHTML=prCounterCardHtml();}
-  if(mcPR){mcPR.style.display=show?'':'none';if(show)mcPR.innerHTML=`<div style="padding:14px 16px">${prCounterCardHtml()}</div>`;}
+  if(mcPR){mcPR.style.display=show?'':'none';if(show)mcPR.innerHTML=prCounterCardHtml();}
   const prTabBtn=document.getElementById('dprTabBtn');
   if(prTabBtn)prTabBtn.style.display=show?'':'none';
   const mPRNav=document.getElementById('mobilePRsNavBtn');
