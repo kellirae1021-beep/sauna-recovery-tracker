@@ -384,7 +384,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v53</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v54</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -1086,6 +1086,26 @@ function saunaWeeksForYear(year){
   }
   return weeks;
 }
+
+function weekGridHtml(weeks,goal,dayCount){
+  const last=weeks.slice(-10);const todayS=localDateStr(new Date());
+  const hdr=['M','T','W','T','F','S','S'].map(d=>`<span style="text-align:center;font-size:10px;color:var(--muted)">${d}</span>`).join('');
+  let out=`<div style="display:grid;grid-template-columns:54px repeat(7,1fr) 44px;gap:6px 4px;align-items:center"><span></span>${hdr}<span></span>`;
+  last.slice().reverse().forEach(w=>{
+    const met=w.count>=goal;const col=met?'#2f6f73':'var(--user-primary)';
+    const lbl=new Date(w.ws+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    out+=`<span style="font-size:11px;color:var(--muted)">${w.done?'':'<b style="color:var(--text)">This wk</b>'}${w.done?lbl:''}</span>`;
+    for(let i=0;i<7;i++){
+      const d=new Date(w.ws+'T12:00:00');d.setDate(d.getDate()+i);const ds=localDateStr(d);
+      const c=ds>todayS?-1:dayCount(ds);
+      const style=c>0?`background:${col};border:2px solid ${col};color:#fff`:(c===0?'background:#fff;border:2px solid #e0d8e6':'background:#f6f3f8;border:2px dashed #ece6f0');
+      out+=`<span style="justify-self:center;width:22px;height:22px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;${style}">${c>1?c:''}</span>`;
+    }
+    out+=`<span style="text-align:right;font-size:13px;font-weight:700;color:${met?'#2f6f73':'var(--text)'}">${w.count}/${goal}${met?' ✓':''}</span>`;
+  });
+  return out+'</div>';
+}
+
 function saunaWeekSvg(weeks,goal){
   const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
   const last=weeks.slice(-12);const maxV=Math.max(goal,7,...last.map(w=>w.count));
@@ -1144,8 +1164,8 @@ function saunaYearSummaryHtml(year,isFinal,isMobile){
   </div>`;
   const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${saunaMode==='weekly'?' primary':''}" onclick="setSaunaMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${saunaMode==='monthly'?' primary':''}" onclick="setSaunaMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustSaunaGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustSaunaGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
   const useWeekly=!isFinal&&saunaMode==='weekly';
-  const title=useWeekly?`Last 12 weeks · goal ${goal}/wk`:`Sessions per month · goal ${goal}/wk`;
-  const chart=`<div class="bootcamp-monthly-title">${title}</div>${useWeekly?saunaWeekSvg(weeks,goal):saunaMonthSvg(year)}`;
+  const title=useWeekly?`Last 10 weeks · goal ${goal}/wk`:`Sessions per month · goal ${goal}/wk`;
+  const chart=`<div class="bootcamp-monthly-title">${title}</div>${useWeekly?weekGridHtml(weeks,goal,d=>saunaAllDates().has(d)?1:0):saunaMonthSvg(year)}`;
   const badge=isFinal?`${hit} of ${doneWeeks.length} weeks`:(streak>0?`${streak}-week streak 🔥`:'Sauna');
   const inner=`<div class="bootcamp-header"><h3>🔥 Sauna ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}`;
   if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
@@ -1229,7 +1249,7 @@ function workoutYearHtml(year,isFinal,isMobile){
   </div>`;
   const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${woMode==='weekly'?' primary':''}" onclick="setWoMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${woMode==='monthly'?' primary':''}" onclick="setWoMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustWorkoutGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustWorkoutGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
   const useWeekly=!isFinal&&woMode==='weekly';
-  const chart=`<div class="bootcamp-monthly-title">${useWeekly?`Last 12 weeks · goal ${goal}/wk`:`Workouts per month · goal ${goal}/wk`}</div>${useWeekly?saunaWeekSvg(weeks,goal):woMonthSvg(year)}`;
+  const chart=`<div class="bootcamp-monthly-title">${useWeekly?`Last 10 weeks · goal ${goal}/wk`:`Workouts per month · goal ${goal}/wk`}</div>${useWeekly?weekGridHtml(weeks,goal,(()=>{const m={};workoutItems().forEach(i=>m[i.date]=(m[i.date]||0)+1);return d=>m[d]||0;})()):woMonthSvg(year)}`;
   const badge=isFinal?`${hit} of ${done.length} weeks`:(streak>0?`${streak}-week streak 💪`:'Workouts');
   const inner=`<div class="bootcamp-header"><h3>🏋️ Workouts ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}${typeRows}`;
   if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
