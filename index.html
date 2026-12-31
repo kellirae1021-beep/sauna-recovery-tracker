@@ -391,7 +391,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v58</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v59</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -1050,7 +1050,8 @@ function bootcampCardHtml(isMobile){
   const pct=Math.min(100,(s.attended/s.STRETCH)*100);
   const goalPct=(s.GOAL/s.STRETCH)*100;
   const projLabel=s.projected>s.STRETCH?`>${s.STRETCH}`:s.projected>0?`${s.projected}`:'—';
-  const paceLabel=s.paceClass==='good'?`On pace for ${projLabel}`:s.paceClass==='warn'?`Close — pace: ${projLabel}`:`Behind — pace: ${projLabel}`;
+  const paceLabelRaw=s.paceClass==='good'?`On pace for ${projLabel}`:s.paceClass==='warn'?`Close — pace: ${projLabel}`:`Behind — pace: ${projLabel}`;
+  const paceLabel=s.elapsed<14?'New year, fresh start 🎯':paceLabelRaw;
   const bar=`<div class="bootcamp-bar-track">
     <div class="bootcamp-bar-fill ${s.paceClass}" style="width:${pct}%"></div>
     <div class="bootcamp-marker" style="left:${goalPct}%"><span class="bootcamp-marker-label">250</span></div>
@@ -1065,9 +1066,9 @@ function bootcampCardHtml(isMobile){
   </div>`;
   const chart=`<div class="bootcamp-monthly-title">Monthly attendance</div>${bootcampMonthSvg(s.monthly,s.monthOpen,s.attended,s.monthlyOD,s.monthlyAway)}`;
   if(isMobile){
-    return`<div style="padding:14px 16px"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp 2026</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
+    return`<div style="padding:14px 16px"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp ${CUR_YEAR}</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
   }
-  return`<div class="bootcamp-card"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp 2026</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
+  return`<div class="bootcamp-card"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp ${CUR_YEAR}</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
 }
 
 
