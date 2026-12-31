@@ -68,38 +68,7 @@ textarea{min-height:90px;resize:vertical}
 .chart-tooltip{position:fixed;z-index:9999;pointer-events:none;background:#221b29;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.4;box-shadow:0 8px 20px rgba(34,27,41,.25);display:none;max-width:200px}
 
 
-/* PR Tracker */
-.pr-badge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.03em;flex-shrink:0}
-.pr-badge.db{background:#f3edf7;color:#6f3f74;border:1px solid #d4b8dc}
-.pr-badge.bb{background:#e8f0f8;color:#2c4a6e;border:1px solid #a8c0dc}
-.pr-badge.bw{background:#f0f0f0;color:#555;border:1px solid #ccc}
-.pr-badge.other{background:#f5f0e8;color:#7a5a20;border:1px solid #d4c090}
-.pr-category-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
-.pr-movement-block{margin-bottom:12px}
-.pr-movement-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.pr-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;border-top:1px solid var(--border)}
-.pr-row:first-of-type{border-top:none}
-.pr-result{flex:1;font-weight:600}
-.pr-date{font-size:11px;color:var(--muted);white-space:nowrap}
-.pr-unknown-date{font-size:11px;color:var(--neutral);font-style:italic}
-.pr-counter-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(60,47,70,.05);margin-bottom:14px}
-.pr-counter-bar-track{height:12px;background:#f0ebf4;border-radius:999px;overflow:hidden;margin:8px 0 4px}
-.pr-counter-bar-fill{height:100%;background:var(--plum);border-radius:999px;transition:width .5s}
-.pr-dropdown-item{padding:10px 14px;cursor:pointer;font-size:15px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.pr-dropdown-item:last-child{border-bottom:none}
-.pr-dropdown-item:hover,.pr-dropdown-item.focused{background:#f3edf7}
-.pr-dropdown-item .pr-dd-cat{font-size:11px;color:var(--muted)}
-.pr-dropdown-create{padding:10px 14px;cursor:pointer;font-size:14px;color:var(--user-primary);font-weight:600;border-top:1px solid var(--border)}
-.pr-dropdown-create:hover{background:#f3edf7}
-.pr-movement-select{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
-.pr-new-movement-wrap{display:none;grid-template-columns:1fr 1fr;gap:8px}
-.pr-equip-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.pr-equip-chip{border:1px solid var(--border);border-radius:999px;padding:8px 14px;background:#fff;color:var(--text);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
-.pr-equip-chip.selected{background:var(--user-primary);color:#fff;border-color:var(--user-primary)}
-.pr-result-type-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.pr-result-type-chip{border:1px solid var(--border);border-radius:999px;padding:8px 14px;background:#fff;color:var(--text);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
-.pr-result-type-chip.selected{background:var(--user-primary);color:#fff;border-color:var(--user-primary)}
-
+/* Bootcamp goal card */
 .bootcamp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(60,47,70,.05)}
 .bootcamp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .bootcamp-header h3{margin:0;font-size:16px}
@@ -111,7 +80,7 @@ textarea{min-height:90px;resize:vertical}
 .bootcamp-bar-fill.good{background:var(--teal)}.bootcamp-bar-fill.warn{background:#d4a030}.bootcamp-bar-fill.low{background:var(--rose)}
 .bootcamp-marker{position:absolute;top:-4px;width:3px;height:24px;border-radius:2px;background:#6f3f74;opacity:.5}
 .bootcamp-marker-label{position:absolute;top:26px;font-size:9px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
-.bootcamp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.bootcamp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .bootcamp-stat{background:#faf8fb;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
 .bootcamp-stat .bs-val{font-size:20px;font-weight:700;line-height:1.1;color:var(--text)}
 .bootcamp-stat .bs-lbl{font-size:10px;color:var(--muted);margin-top:2px}
@@ -191,7 +160,7 @@ textarea{min-height:90px;resize:vertical}
 .milestone-note{font-size:11px;color:var(--user-primary);display:flex;align-items:center;gap:5px}
 .range-select{width:auto;padding:5px 10px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:12px;background:#fff;color:var(--text)}
 .history-item{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fcfafc;margin-bottom:8px}
-.history-date{font-weight:700;font-size:15px;margin-bottom:6px;background:#f3edf7;margin:-12px -14px 8px;padding:8px 14px;border-radius:12px 12px 0 0}
+.history-date{font-weight:700;font-size:15px;margin-bottom:6px}
 .history-entry{border-top:1px solid var(--border);padding:8px 0 4px}
 .history-entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .history-entry-type{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
@@ -254,20 +223,19 @@ textarea{min-height:90px;resize:vertical}
   .mobile-history-actions{display:flex;gap:8px}
   .mobile-history-list{padding:0}
   .mobile-history-item{background:#fff;border-bottom:1px solid var(--border);padding:12px 16px}
-  .mobile-history-date{font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;background:#f3edf7;margin:-12px -16px 10px;padding:7px 16px}
+  .mobile-history-date{font-weight:700;font-size:14px;color:var(--muted);margin-bottom:8px}
   .mobile-history-entry{padding:8px 0 4px;border-top:1px solid var(--border)}
   .mobile-history-entry:first-of-type{border-top:none;padding-top:0}
   .mobile-history-type{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
   .mobile-history-metrics{display:flex;flex-wrap:wrap;gap:5px}
   .mobile-history-note{font-size:12px;color:var(--muted);line-height:1.35;margin-top:6px}
-  .mobile-nav{display:flex;flex-direction:row;align-items:stretch;position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:#fff;border-top:1px solid var(--border);z-index:200}
-  .mobile-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;background:transparent;color:var(--muted);font-size:10px;font-weight:600;gap:2px;padding:4px 2px;min-width:0}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:#fff;border-top:1px solid var(--border);z-index:200}
+  .mobile-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;background:transparent;color:var(--muted);font-size:10px;font-weight:600;gap:3px;padding:8px 4px}
   .mobile-nav-btn .nav-icon{font-size:22px;line-height:1}
-  .mobile-nav-btn .nav-label{font-size:9px;white-space:nowrap}
   .mobile-nav-btn.active{color:var(--user-primary)}
-  .mobile-nav-add-wrap{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-  .mobile-nav-add{width:44px;height:44px;border-radius:50%;background:var(--user-primary);border:none;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:background .2s}
-  .mobile-nav-add-label{font-size:9px;color:var(--user-primary);font-weight:600}
+  .mobile-nav-add-wrap{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .mobile-nav-add{width:50px;height:50px;border-radius:50%;background:var(--user-primary);border:none;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:background .2s}
+  .mobile-nav-add-label{font-size:10px;color:var(--user-primary);font-weight:600}
 }
 @media(min-width:769px){.mobile-wrap{display:none!important}}
 </style>
@@ -296,7 +264,6 @@ textarea{min-height:90px;resize:vertical}
     <div class="mobile-bl-date" id="mobileBlDate"></div>
   </div>
   <div class="mobile-tab active" id="mobileToday">
-    <div id="mobilePRCounterCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileBootcampCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileTodaySlots"></div>
   </div>
@@ -358,21 +325,10 @@ textarea{min-height:90px;resize:vertical}
     </div>
     <div class="mobile-history-list" id="mobileHistoryList"></div>
   </div>
-  <div class="mobile-tab" id="mobilePRs">
-    <div class="mobile-history-head">
-      <h3>🏆 PRs</h3>
-      <div style="display:flex;gap:8px">
-        <button class="pill-btn" onclick="exportPRData()" style="font-size:12px;padding:6px 10px">⬇ Export</button>
-        <button class="pill-btn primary" onclick="openPRForm()" style="font-size:12px;padding:6px 12px">+ Log PR</button>
-      </div>
-    </div>
-    <div style="padding:0 16px 80px" id="mobilePRList"></div>
-  </div>
   <nav class="mobile-nav">
-    <button class="mobile-nav-btn active" data-tab="mobileToday"><span class="nav-icon">🏠</span></button>
-    <button class="mobile-nav-btn" data-tab="mobileCharts"><span class="nav-icon">📈</span></button>
-    <button class="mobile-nav-btn" data-tab="mobileHistory"><span class="nav-icon">📋</span></button>
-    <button class="mobile-nav-btn" data-tab="mobilePRs" id="mobilePRsNavBtn"><span class="nav-icon">🏆</span></button>
+    <button class="mobile-nav-btn active" data-tab="mobileToday"><span class="nav-icon">🏠</span>Today</button>
+    <button class="mobile-nav-btn" data-tab="mobileCharts"><span class="nav-icon">📈</span>Charts</button>
+    <button class="mobile-nav-btn" data-tab="mobileHistory"><span class="nav-icon">📋</span>History</button>
     <div class="mobile-nav-add-wrap">
       <button class="mobile-nav-add" id="mobileAddBtn">+</button>
       <span class="mobile-nav-add-label" id="mobileAddLabel">Add</span>
@@ -383,7 +339,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v49</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v42</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -409,12 +365,10 @@ textarea{min-height:90px;resize:vertical}
         <button class="desktop-tab-btn active" data-dtab="dtodayTab">Today</button>
         <button class="desktop-tab-btn" data-dtab="dchartsTab">Charts</button>
         <button class="desktop-tab-btn" data-dtab="dhistoryTab">History</button>
-        <button class="desktop-tab-btn" data-dtab="dprTab" id="dprTabBtn" style="display:none">🏆 PRs</button>
       </div>
     </div>
   </div>
   <div class="desktop-tab-panel active" id="dtodayTab">
-    <div id="desktopPRCounterCard" style="display:none"></div>
     <div id="desktopBootcampCard" style="display:none"></div>
     <div class="card">
       <div class="today-grid" id="todayGrid"></div>
@@ -483,30 +437,17 @@ textarea{min-height:90px;resize:vertical}
       <div id="historyList"></div>
     </div>
   </div>
-  <div class="desktop-tab-panel" id="dprTab">
-    <div class="card">
-      <div class="section-title">
-        <h3>🏆 Personal Records</h3>
-        <div style="display:flex;gap:8px">
-          <button class="pill-btn" onclick="exportPRData()">⬇ Export</button>
-          <button class="pill-btn primary" onclick="openPRForm()">+ Log PR</button>
-        </div>
-      </div>
-      <div id="desktopPRList"></div>
-    </div>
-  </div>
 </div>
 
 <!-- Entry modal -->
 <div class="modal-backdrop" id="entryModal">
   <div class="modal">
-    <div class="modal-head"><h3 id="entryModalTitle">Add entry</h3><button id="closeEntryBtn" class="pill-btn">Close</button></div>
+    <div class="modal-head"><h3 id="entryModalTitle">Add entry</h3><button id="closeEntryBtn">Close</button></div>
     <div class="modal-body">
       <form id="entryForm">
         <div class="entry-type-bar">
           <button type="button" class="entry-type-btn active" data-entry-type="workout">🏋️ Workout</button>
           <button type="button" class="entry-type-btn" data-entry-type="sauna">🔥 Sauna</button>
-          <button type="button" class="entry-type-btn" data-entry-type="pr" id="prEntryTypeBtn" style="display:none">🏆 PR</button>
         </div>
         <div class="grid2">
           <div><label for="date">Date</label><input id="date" type="date" required /></div>
@@ -547,17 +488,6 @@ textarea{min-height:90px;resize:vertical}
                 <option value="other">Other</option>
               </select>
             </div>
-            <div style="display:flex;gap:20px;align-items:center;padding:8px 12px;background:#fcfafc;border:1px solid var(--border);border-radius:12px;grid-column:1/-1">
-              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:600;margin:0">
-                <input id="bootcampOnDemand" type="checkbox" style="width:18px;height:18px;accent-color:var(--user-primary)" />
-                On Demand
-              </label>
-              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:600;margin:0">
-                <input id="bootcampAway" type="checkbox" style="width:18px;height:18px;accent-color:var(--user-primary)" />
-                Away
-              </label>
-            </div>
-            </div>
           </div>
         </div>
         <!-- Cycling extras — only shown when Cycling selected -->
@@ -570,48 +500,7 @@ textarea{min-height:90px;resize:vertical}
             </div>
           </div>
         </div>
-        <div id="redLightWrap" class="switch-row"><div><strong>Red light used</strong></div><input id="redLightUsed" type="checkbox" style="width:24px;height:24px;accent-color:var(--user-primary)" /></div>
-        <!-- PR fields -->
-        <div id="prWrap" class="pr-form-section">
-          <div style="position:relative">
-            <label>Movement</label>
-            <input id="prMovementInput" type="text" placeholder="Type to search or create new…" autocomplete="off" style="width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:16px" />
-            <input type="hidden" id="prMovement" />
-            <div id="prMovementDropdown" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:2000;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:220px;overflow-y:auto;margin-top:4px"></div>
-          </div>
-          <div id="prNewMovementWrap" class="pr-new-movement-wrap" style="display:none">
-            <div><label>Category for new movement</label><select id="prNewCategory" class="pr-movement-select"><option value="Upper Body">Upper Body</option><option value="Lower Body">Lower Body</option><option value="Core &amp; Other">Core &amp; Other</option></select></div>
-          </div>
-          <div>
-            <label>Equipment</label>
-            <div class="pr-equip-chips" id="prEquipChips">
-              <button type="button" class="pr-equip-chip" data-equip="Dumbbell">Dumbbell</button>
-              <button type="button" class="pr-equip-chip" data-equip="Barbell">Barbell</button>
-              <button type="button" class="pr-equip-chip" data-equip="Bodyweight">Bodyweight</button>
-              <button type="button" class="pr-equip-chip" data-equip="Other">Other</button>
-            </div>
-          </div>
-          <div>
-            <label>Result type</label>
-            <div class="pr-result-type-chips">
-              <button type="button" class="pr-result-type-chip selected" data-rtype="weight_reps">Weight + Reps</button>
-              <button type="button" class="pr-result-type-chip" data-rtype="timed">Timed</button>
-              <button type="button" class="pr-result-type-chip" data-rtype="count">Count</button>
-              <button type="button" class="pr-result-type-chip" data-rtype="height_dist">Height/Distance</button>
-            </div>
-          </div>
-          <div class="grid2" id="prWeightRepsWrap">
-            <div><label for="prWeight">Weight (lbs, optional)</label><input id="prWeight" type="number" min="1" max="2000" step="0.5" inputmode="decimal" placeholder="e.g. 60" /></div>
-            <div><label for="prReps">Reps</label><input id="prReps" type="number" min="1" max="9999" inputmode="numeric" placeholder="e.g. 8" /></div>
-          </div>
-          <div id="prTimedWrap" style="display:none"><label for="prTime">Time (mm:ss)</label><input id="prTime" type="text" placeholder="e.g. 5:18" pattern="\d+:\d{2}" /></div>
-          <div id="prCountWrap" style="display:none"><label for="prCount">Count</label><input id="prCount" type="number" min="1" inputmode="numeric" placeholder="e.g. 42" /></div>
-          <div id="prHeightWrap" style="display:none" class="grid2">
-            <div><label for="prHeight">Height / Distance</label><input id="prHeight" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 36" /></div>
-            <div><label for="prHeightUnit">Unit</label><select id="prHeightUnit"><option value="in">inches</option><option value="ft">feet</option><option value="cm">cm</option><option value="m">meters</option></select></div>
-          </div>
-          <div><label for="prNote">Notes (optional)</label><textarea id="prNote" style="min-height:60px"></textarea></div>
-        </div>
+        <div id="redLightWrap" class="switch-row"><div><strong>Red light used</strong></div><input id="redLightUsed" type="checkbox" style="width:24px;height:24px" /></div>
         <div id="notesWrap"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
         <div style="display:flex;gap:8px">
           <button type="submit" class="pill-btn primary" style="flex:1;min-height:48px;font-size:16px;font-weight:700">Save</button>
@@ -629,9 +518,6 @@ textarea{min-height:90px;resize:vertical}
 const USERS = ['Kelli','Elliott'];
 const GARMIN_PATHS = { Kelli:'data/garmin_daily_summary.json', Elliott:'data/garmin_elliott.json' };
 const SAUNA_START_DATE = '2026-03-19';
-const LIFETIME_START='2026-05-29';
-const CUR_YEAR=new Date().getFullYear();
-const LIFETIME_BASE=747;
 const COMPARE_COLORS = { sleepScore:'#b06a7f',hrv:'#7a9a7a',restingHr:'#7a7a9a',bodyBatteryHigh:'#d4a0b0',respiration:'#b4a0c8',pulseOx:'#e08a9a' };
 const CHART_PALETTE = {
   Kelli:{
@@ -681,135 +567,20 @@ const seedEntries=[
   {id:'seed-2026-03-12-am',date:'2026-03-12',entryType:'morning',timeOfDay:'morning',userName:'Kelli',saunaMinutes:'',sleepScore:66,sleepSelf:'',hrv:34,restingHr:62,bodyBattery:'',respiration:15.5,pulseOx:95,weight:'',energy:'',stress:8,muscleSoreness:'',jointSoreness:'',redLightUsed:false,workouts:'',bootcampTime:'',bootcampType:'',notes:''}
 ];
 
-// ─── PR Data ──────────────────────────────────────────────────────────────────
-const PR_CATEGORIES = ['Upper Body','Lower Body','Core & Other'];
-const PR_EQUIPMENT = ['Dumbbell','Barbell','Bodyweight','Other'];
-
-// Built-in movements — user can add more via localStorage
-const BUILTIN_MOVEMENTS = [
-  {name:'Hammer Curl',category:'Upper Body'},
-  {name:'Snatch',category:'Upper Body'},
-  {name:'Hex Press',category:'Upper Body'},
-  {name:'One Arm Row',category:'Upper Body'},
-  {name:'Single Arm Row',category:'Upper Body'},
-  {name:'Chest Press',category:'Upper Body'},
-  {name:'Chinups',category:'Upper Body'},
-  {name:'Pullups',category:'Upper Body'},
-  {name:'Pushups',category:'Upper Body'},
-  {name:'Overhead Tricep Press',category:'Upper Body'},
-  {name:'RDL',category:'Lower Body'},
-  {name:'Goblet Squat',category:'Lower Body'},
-  {name:'Front Squat',category:'Lower Body'},
-  {name:'Squat',category:'Lower Body'},
-  {name:'Split Squat',category:'Lower Body'},
-  {name:'Deadlift',category:'Lower Body'},
-  {name:'Pistol Squat',category:'Lower Body'},
-  {name:'Weighted Wall Sit',category:'Lower Body'},
-  {name:'Contralateral Lunge',category:'Lower Body'},
-  {name:'Reverse Lunge',category:'Lower Body'},
-  {name:'Front Lunge',category:'Lower Body'},
-  {name:'Jump Lunges',category:'Lower Body'},
-  {name:'Box Jumps',category:'Lower Body'},
-  {name:'Back Squat',category:'Lower Body'},
-  {name:'Squat Clean',category:'Lower Body'},
-  {name:'Hang Squat Clean',category:'Lower Body'},
-  {name:'Overhead Lunge',category:'Lower Body'},
-  {name:'Low Plank Hold',category:'Core & Other'},
-  {name:'Russian Twist',category:'Core & Other'},
-  {name:'Burpees',category:'Core & Other'},
-  {name:'Double Unders',category:'Core & Other'},
-  {name:'Run 1/2 Mile',category:'Core & Other'},
-  {name:'Hollow Hold Flutter Kicks',category:'Core & Other'},
-  {name:'Farmer\'s Carry',category:'Core & Other'},
-  {name:'Overhead Carry',category:'Core & Other'},
-  {name:'Power Snatch',category:'Upper Body'},
-  {name:'Squat Snatch',category:'Upper Body'},
-  {name:'Push Press',category:'Upper Body'},
-  {name:'Bench Press',category:'Upper Body'},
-  {name:'Power Clean',category:'Upper Body'},
-];
-
-function getCustomMovements(){try{return JSON.parse(localStorage.getItem('srt-custom-movements')||'[]');}catch{return[];}}
-function saveCustomMovements(arr){localStorage.setItem('srt-custom-movements',JSON.stringify(arr));}
-function getAllMovements(){return[...BUILTIN_MOVEMENTS,...getCustomMovements()].sort((a,b)=>a.name.localeCompare(b.name));}
-function getMovementCategory(name){return getAllMovements().find(m=>m.name===name)?.category||'Core & Other';}
-
-// Seed PR entries
-const seedPRs = [
-  // Upper Body
-  {id:'pr-hammer-curl-1',date:'2026-03-25',entryType:'pr',userName:'Kelli',prMovement:'Hammer Curl',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:25,prReps:10,prTime:'',prCount:'',prNote:''},
-  {id:'pr-db-snatch-1',date:'2024-09-01',entryType:'pr',userName:'Kelli',prMovement:'Snatch',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:50,prReps:6,prTime:'',prCount:'',prNote:'Alternating arm'},
-  {id:'pr-db-hex-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Hex Press',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:45,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-db-one-arm-row-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'One Arm Row',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:55,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-db-single-arm-row-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Single Arm Row',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:50,prReps:10,prTime:'',prCount:'',prNote:'Per arm'},
-  {id:'pr-chest-press-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Chest Press',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:55,prReps:10,prTime:'',prCount:'',prNote:''},
-  {id:'pr-chest-press-2',date:null,entryType:'pr',userName:'Kelli',prMovement:'Chest Press',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:60,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-chest-press-3',date:'2026-04-01',entryType:'pr',userName:'Kelli',prMovement:'Chest Press',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:65,prReps:8,prTime:'',prCount:'',prNote:'With spotter'},
-  {id:'pr-chinups-1',date:'2025-09-01',entryType:'pr',userName:'Kelli',prMovement:'Chinups',prCategory:'Upper Body',prEquipment:'Bodyweight',prResultType:'weight_reps',prWeight:null,prReps:7,prTime:'',prCount:'',prNote:''},
-  {id:'pr-chinups-2',date:'2026-03-01',entryType:'pr',userName:'Kelli',prMovement:'Chinups',prCategory:'Upper Body',prEquipment:'Bodyweight',prResultType:'weight_reps',prWeight:null,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-pullups-1',date:'2025-09-01',entryType:'pr',userName:'Kelli',prMovement:'Pullups',prCategory:'Upper Body',prEquipment:'Bodyweight',prResultType:'weight_reps',prWeight:null,prReps:6,prTime:'',prCount:'',prNote:''},
-  {id:'pr-pullups-2',date:'2026-02-01',entryType:'pr',userName:'Kelli',prMovement:'Pullups',prCategory:'Upper Body',prEquipment:'Bodyweight',prResultType:'weight_reps',prWeight:null,prReps:7,prTime:'',prCount:'',prNote:''},
-  {id:'pr-pushups-1',date:'2026-01-01',entryType:'pr',userName:'Kelli',prMovement:'Pushups',prCategory:'Upper Body',prEquipment:'Bodyweight',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'42',prNote:'Max unbroken'},
-  {id:'pr-oh-tricep-1',date:'2025-03-01',entryType:'pr',userName:'Kelli',prMovement:'Overhead Tricep Press',prCategory:'Upper Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:30,prReps:12,prTime:'',prCount:'',prNote:'Probably not max'},
-  // Lower Body
-  {id:'pr-rdl-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'RDL',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:70,prReps:10,prTime:'',prCount:'',prNote:''},
-  {id:'pr-rdl-2',date:'2025-11-01',entryType:'pr',userName:'Kelli',prMovement:'RDL',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:80,prReps:6,prTime:'',prCount:'',prNote:''},
-  {id:'pr-goblet-1',date:'2024-09-01',entryType:'pr',userName:'Kelli',prMovement:'Goblet Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:100,prReps:12,prTime:'',prCount:'',prNote:''},
-  {id:'pr-front-squat-1',date:'2025-01-01',entryType:'pr',userName:'Kelli',prMovement:'Front Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:60,prReps:14,prTime:'',prCount:'',prNote:''},
-  {id:'pr-front-squat-2',date:'2026-01-01',entryType:'pr',userName:'Kelli',prMovement:'Front Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:70,prReps:8,prTime:'',prCount:'',prNote:'3 sets'},
-  {id:'pr-front-squat-3',date:'2026-05-01',entryType:'pr',userName:'Kelli',prMovement:'Front Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:55,prReps:15,prTime:'',prCount:'',prNote:'3 sets'},
-  {id:'pr-front-squat-4',date:'2026-05-01',entryType:'pr',userName:'Kelli',prMovement:'Front Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:65,prReps:12,prTime:'',prCount:'',prNote:''},
-  {id:'pr-db-squat-1',date:'2025-03-01',entryType:'pr',userName:'Kelli',prMovement:'Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:70,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-split-squat-1',date:'2026-05-01',entryType:'pr',userName:'Kelli',prMovement:'Split Squat',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:60,prReps:8,prTime:'',prCount:'',prNote:''},
-  {id:'pr-deadlift-1',date:'2025-03-01',entryType:'pr',userName:'Kelli',prMovement:'Deadlift',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:90,prReps:12,prTime:'',prCount:'',prNote:''},
-  {id:'pr-deadlift-2',date:'2026-02-01',entryType:'pr',userName:'Kelli',prMovement:'Deadlift',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:100,prReps:9,prTime:'',prCount:'',prNote:''},
-  {id:'pr-pistol-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Pistol Squat',prCategory:'Lower Body',prEquipment:'Bodyweight',prResultType:'weight_reps',prWeight:null,prReps:5,prTime:'',prCount:'',prNote:'Each leg'},
-  {id:'pr-wall-sit-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Weighted Wall Sit',prCategory:'Lower Body',prEquipment:'Other',prResultType:'timed',prWeight:17.5,prReps:null,prTime:'3:00',prCount:'',prNote:''},
-  {id:'pr-contra-lunge-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Contralateral Lunge',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:40,prReps:15,prTime:'',prCount:'',prNote:'Per leg'},
-  {id:'pr-rev-lunge-1',date:'2025-11-01',entryType:'pr',userName:'Kelli',prMovement:'Reverse Lunge',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:70,prReps:8,prTime:'',prCount:'',prNote:'Per leg'},
-  {id:'pr-front-lunge-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Front Lunge',prCategory:'Lower Body',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:45,prReps:10,prTime:'',prCount:'',prNote:'Per leg'},
-  {id:'pr-jump-lunges-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Jump Lunges',prCategory:'Lower Body',prEquipment:'Bodyweight',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'30',prNote:'2:1 in 1 min'},
-  {id:'pr-box-jumps-1',date:'2025-11-01',entryType:'pr',userName:'Kelli',prMovement:'Box Jumps',prCategory:'Lower Body',prEquipment:'Other',prResultType:'height_dist',prWeight:null,prReps:null,prHeight:36,prHeightUnit:'in',prTime:'',prCount:'',prNote:''},
-  // Core & Other
-  {id:'pr-plank-1',date:'2025-09-01',entryType:'pr',userName:'Kelli',prMovement:'Low Plank Hold',prCategory:'Core & Other',prEquipment:'Bodyweight',prResultType:'timed',prWeight:null,prReps:null,prTime:'5:18',prCount:'',prNote:''},
-  {id:'pr-russian-twist-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Russian Twist',prCategory:'Core & Other',prEquipment:'Dumbbell',prResultType:'count',prWeight:20,prReps:null,prTime:'',prCount:'80',prNote:'Max in 2 mins'},
-  {id:'pr-burpees-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Burpees',prCategory:'Core & Other',prEquipment:'Bodyweight',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'20',prNote:'In 1 min'},
-  {id:'pr-burpees-2',date:'2024-09-01',entryType:'pr',userName:'Kelli',prMovement:'Burpees',prCategory:'Core & Other',prEquipment:'Bodyweight',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'38',prNote:'In 2 mins'},
-  {id:'pr-du-1',date:'2025-10-01',entryType:'pr',userName:'Kelli',prMovement:'Double Unders',prCategory:'Core & Other',prEquipment:'Other',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'47',prNote:''},
-  {id:'pr-du-2',date:'2026-04-01',entryType:'pr',userName:'Kelli',prMovement:'Double Unders',prCategory:'Core & Other',prEquipment:'Other',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'60',prNote:''},
-  {id:'pr-run-1',date:'2026-05-01',entryType:'pr',userName:'Kelli',prMovement:'Run 1/2 Mile',prCategory:'Core & Other',prEquipment:'Bodyweight',prResultType:'timed',prWeight:null,prReps:null,prTime:'3:58',prCount:'',prNote:''},
-  {id:'pr-flutter-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Hollow Hold Flutter Kicks',prCategory:'Core & Other',prEquipment:'Bodyweight',prResultType:'count',prWeight:null,prReps:null,prTime:'',prCount:'106',prNote:'2:1'},
-  {id:'pr-farmers-1',date:null,entryType:'pr',userName:'Kelli',prMovement:"Farmer's Carry",prCategory:'Core & Other',prEquipment:'Dumbbell',prResultType:'weight_reps',prWeight:60,prReps:2,prTime:'',prCount:'',prNote:'2 laps'},
-  {id:'pr-oh-carry-1',date:null,entryType:'pr',userName:'Kelli',prMovement:'Overhead Carry',prCategory:'Core & Other',prEquipment:'Other',prResultType:'weight_reps',prWeight:40,prReps:3,prTime:'',prCount:'',prNote:'3 laps'},
-  // Barbell (pre-Ronin 2018)
-  {id:'pr-bb-back-squat-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Back Squat',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:195,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-front-squat-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Front Squat',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:165,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-squat-clean-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Squat Clean',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:135,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-hang-clean-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Hang Squat Clean',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:125,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-power-snatch-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Power Snatch',prCategory:'Upper Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:85,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-squat-snatch-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Squat Snatch',prCategory:'Upper Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:95,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-deadlift-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Deadlift',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:195,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-push-press-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Push Press',prCategory:'Upper Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:115,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-bench-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Bench Press',prCategory:'Upper Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:85,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-power-clean-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Power Clean',prCategory:'Upper Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:115,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-  {id:'pr-bb-oh-lunge-1',date:'2018-01-01',entryType:'pr',userName:'Kelli',prMovement:'Overhead Lunge',prCategory:'Lower Body',prEquipment:'Barbell',prResultType:'weight_reps',prWeight:115,prReps:1,prTime:'',prCount:'',prNote:'Pre-Ronin'},
-];
-
 const TYPE_FIELDS={
   sauna:['saunaMinutesWrap','saunaTempWrap','redLightWrap','notesWrap'],
-  workout:['workoutWrap','notesWrap'],
-  pr:['prWrap']
+  workout:['workoutWrap','notesWrap']
 };
-const ALL_FIELD_WRAPS=['saunaMinutesWrap','saunaTempWrap','sleepScoreWrap','sleepSelfWrap','hrvWrap','restingHrWrap','bodyBatteryWrap','respirationWrap','pulseOxWrap','weightWrap','energyWrap','stressWrap','muscleSorenessWrap','jointSorenessWrap','workoutWrap','redLightWrap','notesWrap','prWrap'];
+const ALL_FIELD_WRAPS=['saunaMinutesWrap','saunaTempWrap','sleepScoreWrap','sleepSelfWrap','hrvWrap','restingHrWrap','bodyBatteryWrap','respirationWrap','pulseOxWrap','weightWrap','energyWrap','stressWrap','muscleSorenessWrap','jointSorenessWrap','workoutWrap','redLightWrap','notesWrap'];
 const FIELD_RULES={sleepSelf:{min:1,max:10},energy:{min:1,max:10},stress:{min:1,max:10},muscleSoreness:{min:1,max:10},jointSoreness:{min:1,max:10},sleepScore:{min:0,max:100},hrv:{min:1,max:200},restingHr:{min:30,max:120},bodyBattery:{min:0,max:100},respiration:{min:5,max:30},pulseOx:{min:70,max:100},saunaMinutes:{min:1,max:120},weight:{min:50,max:500}};
 
 // ─── Supabase ─────────────────────────────────────────────────────────────────
-function entryToRow(e){return{id:e.id,date:e.date,entry_type:e.entryType,time_of_day:e.timeOfDay,user_name:e.userName||activeUser,sauna_minutes:e.saunaMinutes===''?null:e.saunaMinutes,sleep_score:e.sleepScore===''?null:e.sleepScore,sleep_self:e.sleepSelf===''?null:e.sleepSelf,hrv:e.hrv===''?null:e.hrv,resting_hr:e.restingHr===''?null:e.restingHr,body_battery:e.bodyBattery===''?null:e.bodyBattery,respiration:e.respiration===''?null:e.respiration,pulse_ox:e.pulseOx===''?null:e.pulseOx,weight:e.weight===''?null:e.weight,energy:e.energy===''?null:e.energy,stress:e.stress===''?null:e.stress,muscle_soreness:e.muscleSoreness===''?null:e.muscleSoreness,joint_soreness:e.jointSoreness===''?null:e.jointSoreness,red_light_used:!!e.redLightUsed,workouts:e.workouts||null,bootcamp_time:e.bootcampTime||null,bootcamp_type:e.bootcampType||null,bootcamp_on_demand:!!e.bootcampOnDemand,bootcamp_away:!!e.bootcampAway,notes:e.notes||'',sleep_duration:e.sleepDuration===''?null:e.sleepDuration,sleep_deep:e.sleepDeep===''?null:e.sleepDeep,sleep_rem:e.sleepRem===''?null:e.sleepRem,cycling_miles:e.cyclingMiles===''?null:e.cyclingMiles,sauna_temp:e.saunaTemp===''?null:e.saunaTemp,updated_at:new Date().toISOString()};}
-function rowToEntry(r){return{id:r.id,date:r.date,entryType:r.entry_type||'morning',timeOfDay:r.time_of_day||'morning',userName:r.user_name||'Kelli',saunaMinutes:r.sauna_minutes??'',sleepScore:r.sleep_score??'',sleepSelf:r.sleep_self??'',hrv:r.hrv??'',restingHr:r.resting_hr??'',bodyBattery:r.body_battery??'',respiration:r.respiration??'',pulseOx:r.pulse_ox??'',weight:r.weight??'',energy:r.energy??'',stress:r.stress??'',muscleSoreness:r.muscle_soreness??'',jointSoreness:r.joint_soreness??'',redLightUsed:!!r.red_light_used,workouts:r.workouts||'',bootcampTime:r.bootcamp_time||'',bootcampType:r.bootcamp_type||'',bootcampOnDemand:!!r.bootcamp_on_demand,bootcampAway:!!r.bootcamp_away,notes:r.notes||'',sleepDuration:r.sleep_duration??'',sleepDeep:r.sleep_deep??'',sleepRem:r.sleep_rem??'',cyclingMiles:r.cycling_miles??'',saunaTemp:r.sauna_temp??''};}async function sbFetchAll(){const res=await fetch(`${SUPABASE_URL}/rest/v1/entries?select=*&order=date.desc`,{headers:SB_HEADERS});if(!res.ok)throw new Error(`${res.status}`);return(await res.json()).map(rowToEntry);}
+function entryToRow(e){return{id:e.id,date:e.date,entry_type:e.entryType,time_of_day:e.timeOfDay,user_name:e.userName||activeUser,sauna_minutes:e.saunaMinutes===''?null:e.saunaMinutes,sleep_score:e.sleepScore===''?null:e.sleepScore,sleep_self:e.sleepSelf===''?null:e.sleepSelf,hrv:e.hrv===''?null:e.hrv,resting_hr:e.restingHr===''?null:e.restingHr,body_battery:e.bodyBattery===''?null:e.bodyBattery,respiration:e.respiration===''?null:e.respiration,pulse_ox:e.pulseOx===''?null:e.pulseOx,weight:e.weight===''?null:e.weight,energy:e.energy===''?null:e.energy,stress:e.stress===''?null:e.stress,muscle_soreness:e.muscleSoreness===''?null:e.muscleSoreness,joint_soreness:e.jointSoreness===''?null:e.jointSoreness,red_light_used:!!e.redLightUsed,workouts:e.workouts||null,bootcamp_time:e.bootcampTime||null,bootcamp_type:e.bootcampType||null,notes:e.notes||'',sleep_duration:e.sleepDuration===''?null:e.sleepDuration,sleep_deep:e.sleepDeep===''?null:e.sleepDeep,sleep_rem:e.sleepRem===''?null:e.sleepRem,cycling_miles:e.cyclingMiles===''?null:e.cyclingMiles,sauna_temp:e.saunaTemp===''?null:e.saunaTemp,updated_at:new Date().toISOString()};}
+function rowToEntry(r){return{id:r.id,date:r.date,entryType:r.entry_type||'morning',timeOfDay:r.time_of_day||'morning',userName:r.user_name||'Kelli',saunaMinutes:r.sauna_minutes??'',sleepScore:r.sleep_score??'',sleepSelf:r.sleep_self??'',hrv:r.hrv??'',restingHr:r.resting_hr??'',bodyBattery:r.body_battery??'',respiration:r.respiration??'',pulseOx:r.pulse_ox??'',weight:r.weight??'',energy:r.energy??'',stress:r.stress??'',muscleSoreness:r.muscle_soreness??'',jointSoreness:r.joint_soreness??'',redLightUsed:!!r.red_light_used,workouts:r.workouts||'',bootcampTime:r.bootcamp_time||'',bootcampType:r.bootcamp_type||'',notes:r.notes||'',sleepDuration:r.sleep_duration??'',sleepDeep:r.sleep_deep??'',sleepRem:r.sleep_rem??'',cyclingMiles:r.cycling_miles??'',saunaTemp:r.sauna_temp??''};}async function sbFetchAll(){const res=await fetch(`${SUPABASE_URL}/rest/v1/entries?select=*&order=date.desc`,{headers:SB_HEADERS});if(!res.ok)throw new Error(`${res.status}`);return(await res.json()).map(rowToEntry);}
 async function sbUpsert(entry){const res=await fetch(`${SUPABASE_URL}/rest/v1/entries`,{method:'POST',headers:{...SB_HEADERS,'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify(entryToRow(entry))});if(!res.ok)throw new Error(`${res.status}`);}
 async function sbDelete(id){const res=await fetch(`${SUPABASE_URL}/rest/v1/entries?id=eq.${id}`,{method:'DELETE',headers:SB_HEADERS});if(!res.ok)throw new Error(`${res.status}`);}
 function loadLocalFallback(){const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return structuredClone(seedEntries);try{const p=JSON.parse(raw);return Array.isArray(p)&&p.length?p:structuredClone(seedEntries);}catch{return structuredClone(seedEntries);}}
-function migrateEntries(arr){arr.forEach(e=>{if(!e.entryType)e.entryType=e.timeOfDay==='post_sauna'?'bedtime':e.timeOfDay==='workout'?'workout':(e.saunaMinutes!==''&&e.saunaMinutes!=null?'sauna':'morning');if(e.weight===undefined)e.weight='';if(e.workouts===undefined)e.workouts='';if(e.bootcampTime===undefined)e.bootcampTime='';if(e.bootcampType===undefined)e.bootcampType='';if(e.sleepDuration===undefined)e.sleepDuration='';if(e.sleepDeep===undefined)e.sleepDeep='';if(e.sleepRem===undefined)e.sleepRem='';if(e.cyclingMiles===undefined)e.cyclingMiles='';if(e.saunaTemp===undefined)e.saunaTemp='';if(e.bootcampOnDemand===undefined)e.bootcampOnDemand=false;if(e.bootcampAway===undefined)e.bootcampAway=false;if(!e.userName)e.userName='Kelli';['sleepSelf','energy','stress','muscleSoreness','jointSoreness'].forEach(k=>{if(e[k]!==''&&e[k]!=null)e[k]=Math.max(1,Math.min(10,Number(e[k])));});});}
+function migrateEntries(arr){arr.forEach(e=>{if(!e.entryType)e.entryType=e.timeOfDay==='post_sauna'?'bedtime':e.timeOfDay==='workout'?'workout':(e.saunaMinutes!==''&&e.saunaMinutes!=null?'sauna':'morning');if(e.weight===undefined)e.weight='';if(e.workouts===undefined)e.workouts='';if(e.bootcampTime===undefined)e.bootcampTime='';if(e.bootcampType===undefined)e.bootcampType='';if(e.sleepDuration===undefined)e.sleepDuration='';if(e.sleepDeep===undefined)e.sleepDeep='';if(e.sleepRem===undefined)e.sleepRem='';if(e.cyclingMiles===undefined)e.cyclingMiles='';if(e.saunaTemp===undefined)e.saunaTemp='';if(!e.userName)e.userName='Kelli';['sleepSelf','energy','stress','muscleSoreness','jointSoreness'].forEach(k=>{if(e[k]!==''&&e[k]!=null)e[k]=Math.max(1,Math.min(10,Number(e[k])));});});}
 
 // ─── User switching ───────────────────────────────────────────────────────────
 function applyUserTheme(user){
@@ -850,9 +621,7 @@ function rebuildWorkoutChips(){
 function updateBootcampExtras(){
   const show=selectedWorkouts.has('Burn Boot Camp');
   document.getElementById('bootcampExtras').style.display=show?'grid':'none';
-  if(show&&!document.getElementById('bootcampTime').value){
-    document.getElementById('bootcampTime').value='16:30';
-  }
+  if(!show){document.getElementById('bootcampTime').value='';document.getElementById('bootcampType').value='';}
 }
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -874,7 +643,7 @@ function sortedDesc(){return[...entries].sort((a,b)=>b.date.localeCompare(a.date
 function weekBounds(offset=0){const now=new Date(),day=now.getDay(),mon=new Date(now);mon.setDate(now.getDate()-(day===0?6:day-1)+offset*7);mon.setHours(0,0,0,0);const sun=new Date(mon);sun.setDate(mon.getDate()+6);sun.setHours(23,59,59,999);return{start:localDateStr(mon),end:localDateStr(sun)};}
 function countSaunaInWeek(offset=0){const{start,end}=weekBounds(offset);return new Set(entries.filter(e=>(e.entryType==='sauna'||(e.saunaMinutes!==''&&e.saunaMinutes!=null&&Number(e.saunaMinutes)>0))&&e.date>=start&&e.date<=end).map(e=>e.date)).size;}
 function totalSaunaSessions(){return new Set(entries.filter(e=>e.entryType==='sauna'||(e.saunaMinutes!==''&&e.saunaMinutes!=null&&Number(e.saunaMinutes)>0)).map(e=>e.date)).size;}
-function workoutBadgesHtml(entry){if(!entry||!entry.workouts)return'';const ws=entry.workouts.split(',').map(w=>w.trim()).filter(Boolean);if(!ws.length)return'';return`<div class="workout-badge">${ws.map(w=>{if(w==='Burn Boot Camp'){const parts=[`🏋️ ${w}`];if(entry.bootcampTime)parts.push(fmtTime(entry.bootcampTime));if(entry.bootcampType)parts.push(fmtBootcampType(entry.bootcampType));if(entry.bootcampOnDemand)parts.push('On Demand');if(entry.bootcampAway)parts.push('Away');return`<span class="workout-tag">${parts.join(' · ')}</span>`;}if(w==='Cycling'&&!isBlank(entry.cyclingMiles))return`<span class="workout-tag">🚴 Cycling · ${entry.cyclingMiles}mi</span>`;return`<span class="workout-tag">${w}</span>`;}).join('')}</div>`;}
+function workoutBadgesHtml(entry){if(!entry||!entry.workouts)return'';const ws=entry.workouts.split(',').map(w=>w.trim()).filter(Boolean);if(!ws.length)return'';return`<div class="workout-badge">${ws.map(w=>`<span class="workout-tag">${w==='Burn Boot Camp'&&entry.bootcampTime?`🏋️ ${w} · ${fmtTime(entry.bootcampTime)}${entry.bootcampType?' · '+fmtBootcampType(entry.bootcampType):''}`:w==='Cycling'&&!isBlank(entry.cyclingMiles)?`🚴 Cycling · ${entry.cyclingMiles}mi`:w}</span>`).join('')}</div>`;}
 
 // ─── Baselines ────────────────────────────────────────────────────────────────
 // Fixed pre-sauna baseline window — 90 days ending the day before sauna start
@@ -934,15 +703,15 @@ function renderBaselines(){
 function desktopTodaySlotHtml(type,title){const icon=type==='morning'?'🌅':type==='sauna'?'🔥':type==='workout'?'🏋️':'🌙';if(type==='workout'){const wEntries=entries.filter(e=>e.date===todayStr&&e.entryType==='workout');const rows=wEntries.map(e=>`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--border)">${workoutBadgesHtml(e)||'<span style="font-size:13px;color:var(--muted)">No workout type</span>'}<div style="display:flex;gap:5px;flex-shrink:0"><button class="history-btn-edit" onclick="startEdit('${e.id}')">Edit</button><button class="history-btn-delete" onclick="removeEntry('${e.id}')">Delete</button></div></div>${e.notes?`<div class="today-note">${escapeHtml(e.notes)}</div>`:''}`).join('');return`<div class="today-slot"><div class="today-slot-title"><h4>${icon} ${title}</h4><button onclick="openSlot('workout')">Add</button></div>${wEntries.length?rows:'<div style="font-size:13px;color:var(--muted)">No workout logged.</div>'}</div>`;}const entry=entries.find(e=>e.date===todayStr&&e.entryType===type);if(!entry)return`<div class="today-slot empty"><div class="today-slot-title"><h4>${icon} ${title}</h4><button onclick="openSlot('${type}')">Add</button></div><div style="font-size:13px;color:var(--muted)">No entry yet.</div></div>`;if(type==='sauna'){const tw=countSaunaInWeek(0),met=tw>=saunaWeeklyGoal();const dots=Array.from({length:saunaWeeklyGoal()},(_,i)=>`<div class="week-dot ${i<tw?(met?'goal-met':'filled'):''}"></div>`).join('');return`<div class="today-slot"><div class="today-slot-title"><h4>${icon} ${title}</h4><button onclick="startEdit('${entry.id}')">Edit</button></div><div class="sauna-main">${entry.saunaMinutes||'—'} min</div><div class="sauna-sub">Red light: ${entry.redLightUsed?'Yes':'No'}${!isBlank(entry.saunaTemp)?` · ${entry.saunaTemp}°F`:''}</div><div class="week-goal-bar"><div class="week-goal-label">This week ${tw}/${saunaWeeklyGoal()}</div><div class="week-goal-dots">${dots}</div></div>${entry.notes?`<div class="today-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}const bv=baselineValues;const primary=type==='morning'?(activeUser==='Elliott'?[{label:'Sleep',key:'sleepDuration',baseline:bv.sleepDuration,kind:'higher_better',fmtVal:fmtMins},{label:'Deep Sleep',key:'sleepDeep',baseline:{low:bv.sleepDeepTypicalLow,high:bv.sleepDeepTypicalHigh},kind:'range',fmtVal:fmtMins},{label:'RHR',key:'restingHr',baseline:bv.restingHr,kind:'lower_better'}]:[{label:'Sleep',key:'sleepScore',baseline:bv.sleepScore,kind:'higher_better'},{label:'HRV',key:'hrv',baseline:{low:bv.hrvTypicalLow,high:bv.hrvTypicalHigh},kind:'range'},{label:'RHR',key:'restingHr',baseline:bv.restingHr,kind:'lower_better'}]).filter(x=>!isBlank(entry[x.key])):[];const secondary=[...(type==='morning'?[{label:'Body Battery',key:'bodyBattery'},{label:'Respiration',key:'respiration'},{label:'Pulse Ox',key:'pulseOx'},{label:'Weight',key:'weight'},{label:'Self Sleep',key:'sleepSelf'},{label:'Joint sore',key:'jointSoreness'}]:[{label:'Joint sore',key:'jointSoreness'}]),{label:'Energy',key:'energy'},{label:'Stress',key:'stress'},{label:'Muscle',key:'muscleSoreness'}].filter(x=>!isBlank(entry[x.key]));return`<div class="today-slot"><div class="today-slot-title"><h4>${icon} ${title}</h4><button onclick="startEdit('${entry.id}')">Edit</button></div>${primary.length?`<div class="prominent-grid">${primary.map(x=>`<div class="prominent-metric"><div class="prominent-top"><span>${x.label}</span>${deltaChip(x.kind,entry[x.key],x.baseline)}</div><div class="prominent-value">${x.fmtVal?x.fmtVal(entry[x.key]):fmt(entry[x.key])}</div><div class="prominent-sub">${x.kind==='range'?`${x.fmtVal?x.fmtVal(x.baseline.low??''):x.baseline.low??'—'}–${x.fmtVal?x.fmtVal(x.baseline.high??''):x.baseline.high??'—'}`:x.baseline!=null?`base ${x.fmtVal?x.fmtVal(x.baseline):x.baseline}`:''}</div></div>`).join('')}</div>`:''}${secondary.length?`<div class="secondary-grid">${secondary.map(x=>`<div class="secondary-metric"><div class="secondary-head">${x.label}</div><div class="secondary-value">${fmt(entry[x.key])}</div></div>`).join('')}</div>`:''}${workoutBadgesHtml(entry)}${entry.notes?`<div class="today-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}
 
 // ─── Bootcamp Goal ────────────────────────────────────────────────────────────
-function burnBootcampStats(year=CUR_YEAR){
-  const CLOSED=new Set(['2026-11-26','2026-12-25','2026-12-26']);
+function burnBootcampStats(){
+  const CLOSED=new Set(['2026-11-26','2026-12-25']);
   const GOAL=250,STRETCH=300;
   const todayD=new Date();todayD.setHours(12,0,0,0);
   function isOpen(d){if(d.getDay()===0)return false;return!CLOSED.has(localDateStr(d));}
   let totalOpen=0,elapsed=0,remaining=0;
   const monthOpen={};for(let m=1;m<=12;m++)monthOpen[m]=0;
-  const cur=new Date(year+'-01-01T12:00:00');
-  const end=new Date(year+'-12-31T12:00:00');
+  const cur=new Date('2026-01-01T12:00:00');
+  const end=new Date('2026-12-31T12:00:00');
   while(cur<=end){
     if(isOpen(cur)){
       totalOpen++;
@@ -951,88 +720,56 @@ function burnBootcampStats(year=CUR_YEAR){
     }
     cur.setDate(cur.getDate()+1);
   }
-  const attendedDates=new Set(entries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date.startsWith(String(year))).map(e=>e.date));
+  const attendedDates=new Set(entries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date.startsWith('2026')).map(e=>e.date));
   const attended=attendedDates.size;
-  if(isOpen(todayD)&&attendedDates.has(localDateStr(todayD))&&remaining>0){remaining--;elapsed++;}
   const rate=elapsed>0?attended/elapsed:0;
   const projected=Math.round(rate*totalOpen);
   const monthly={};for(let m=1;m<=12;m++)monthly[m]=0;
-  const monthlyOD={};for(let m=1;m<=12;m++)monthlyOD[m]=0;
-  const monthlyAway={};for(let m=1;m<=12;m++)monthlyAway[m]=0;
   attendedDates.forEach(ds=>{const m=parseInt(ds.slice(5,7));if(monthly[m]!==undefined)monthly[m]++;});
-  entries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date.startsWith(String(year))&&e.bootcampOnDemand).forEach(e=>{const m=parseInt(e.date.slice(5,7));if(monthlyOD[m]!==undefined)monthlyOD[m]++;});
-  entries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date.startsWith(String(year))&&e.bootcampAway).forEach(e=>{const m=parseInt(e.date.slice(5,7));if(monthlyAway[m]!==undefined)monthlyAway[m]++;});
   const needed250=Math.max(0,GOAL-attended);
   const needed300=Math.max(0,STRETCH-attended);
   const paceClass=projected>=GOAL?'good':projected>=GOAL-20?'warn':'low';
-  return{attended,projected,needed250,needed300,remaining,elapsed,totalOpen,monthly,monthlyOD,monthlyAway,monthOpen,rate,paceClass,GOAL,STRETCH};
+  return{attended,projected,needed250,needed300,remaining,elapsed,totalOpen,monthly,monthOpen,rate,paceClass,GOAL,STRETCH};
 }
 
-function bootcampMonthSvg(monthly,monthOpen,attended,monthlyOD,monthlyAway,year=CUR_YEAR){
+function bootcampMonthSvg(monthly,monthOpen,attended){
   const MONTHS=['J','F','M','A','M','J','J','A','S','O','N','D'];
-  const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  const W=320,H=100,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  // Scale based on max possible days in any month (max of monthOpen values)
   const maxBar=Math.max(...Object.values(monthOpen),1);
   const barW=Math.floor(pW/12*0.6);
   const xp=i=>L+i*(pW/12)+pW/24;
   let out=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`;
+  // pace line at 250/12 per month
   const paceY=T+pH-(250/12/maxBar)*pH;
   const clampedY=Math.max(T,Math.min(T+pH,paceY));
   out+=`<line x1="${L}" y1="${clampedY}" x2="${W-R}" y2="${clampedY}" stroke="#6f3f74" stroke-width="1" stroke-dasharray="3 3" opacity=".4"/>`;
-  const nowMonth=year<CUR_YEAR?12:year>CUR_YEAR?-1:new Date().getMonth();
+  const nowMonth=new Date().getMonth();
   Object.keys(monthly).forEach((m,i)=>{
-    const att=monthly[m]||0;
+    const attended=monthly[m]||0;
     const possible=monthOpen[m]||0;
-    const od=(monthlyOD&&monthlyOD[m])||0;
     const x=xp(i);
     const isPast=i<nowMonth,isCurrent=i===nowMonth;
-    const isFull=possible>0&&att>=possible;
     const lightCol='#e6deea';
-    // Full attendance = teal green, otherwise plum
-    const darkCol=isFull?'#2f6f73':(isPast||isCurrent?'#6f3f74':'#d0c4d8');
+    const darkCol=isPast||isCurrent?'#6f3f74':'#d0c4d8';
     const monthLblCol=isPast||isCurrent?'#6f6277':'#c0b8c8';
+    // Light bar = full month possible (always shown)
     const lightH=(possible/maxBar)*pH;
-    const away=(monthlyAway&&monthlyAway[m])||0;
     out+=`<rect x="${x-barW/2}" y="${T+pH-lightH}" width="${barW}" height="${lightH}" fill="${lightCol}" rx="2"/>`;
-    if(att>0){
-      const darkH=(att/maxBar)*pH;
+    // Possible count at top of light bar
+    out+=`<text x="${x}" y="${T+pH-lightH-3}" text-anchor="middle" font-size="8" fill="#9a8fa1">${possible}</text>`;
+    // Dark fill = attended (on top of light bar, from bottom)
+    if(attended>0){
+      const darkH=(attended/maxBar)*pH;
       out+=`<rect x="${x-barW/2}" y="${T+pH-darkH}" width="${barW}" height="${darkH}" fill="${darkCol}" rx="2"/>`;
-      out+=`<text x="${x}" y="${T+pH-4}" text-anchor="middle" font-size="8" font-weight="700" fill="${(isPast||isCurrent)?'#fff':'#a090b0'}">${att}</text>`;
+      // Attended count at base of dark fill
+      out+=`<text x="${x}" y="${T+pH-4}" text-anchor="middle" font-size="8" font-weight="700" fill="${isPast||isCurrent?'#fff':'#a090b0'}">${attended}</text>`;
     }
-    let badgeY=T+pH-lightH-3;
-    if(away>0){out+=`<text x="${x}" y="${badgeY}" text-anchor="middle" font-size="7" fill="#b06a2f" font-weight="700">${away} Away</text>`;badgeY-=9;}
-    if(od>0){out+=`<text x="${x}" y="${badgeY}" text-anchor="middle" font-size="7" fill="#2f6f73" font-weight="700">${od} OD</text>`;badgeY-=9;}
-    out+=`<text x="${x}" y="${badgeY}" text-anchor="middle" font-size="8" fill="#9a8fa1">${possible}</text>`;
+    // Month label
     out+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="${monthLblCol}">${MONTHS[i]}</text>`;
   });
   out+=`</svg>`;
   return out;
-}
-
-
-function lifetimeAtYearEnd(year){
-  return LIFETIME_BASE+allEntries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date>=LIFETIME_START&&e.date<=year+'-12-31'&&!e.bootcampOnDemand&&!e.bootcampAway).length;
-}
-function bootcampYearSummaryHtml(year){
-  const s=burnBootcampStats(year);
-  const pct=Math.min(100,(s.attended/s.STRETCH)*100);
-  const goalPct=(s.GOAL/s.STRETCH)*100;
-  const od=Object.values(s.monthlyOD).reduce((a,b)=>a+b,0),away=Object.values(s.monthlyAway).reduce((a,b)=>a+b,0);
-  const badge=s.attended>=s.STRETCH?`Hit ${s.STRETCH} 🎉`:s.attended>=s.GOAL?`Hit ${s.GOAL} ✓`:`Finished at ${s.attended}`;
-  const cls=s.attended>=s.GOAL?'good':'warn';
-  const bar=`<div class="bootcamp-bar-track"><div class="bootcamp-bar-fill ${cls}" style="width:${pct}%"></div><div class="bootcamp-marker" style="left:${goalPct}%"><span class="bootcamp-marker-label">250</span></div><div class="bootcamp-marker" style="left:99%;background:#2f6f73"><span class="bootcamp-marker-label">300</span></div></div>`;
-  const stats=`<div class="bootcamp-stats" style="grid-template-columns:repeat(3,1fr)">
-    <div class="bootcamp-stat"><div class="bs-val">${s.attended}</div><div class="bs-lbl">Total camps</div></div>
-    <div class="bootcamp-stat"><div class="bs-val">${od+away}</div><div class="bs-lbl">OD / Away</div></div>
-    <div class="bootcamp-stat"><div class="bs-val">${lifetimeAtYearEnd(year)}</div><div class="bs-lbl">Lifetime 🏠 at year end</div></div>
-  </div>`;
-  const chart=`<div class="bootcamp-monthly-title">Monthly attendance</div>${bootcampMonthSvg(s.monthly,s.monthOpen,s.attended,s.monthlyOD,s.monthlyAway,year)}`;
-  return`<div class="bootcamp-card" style="margin-bottom:12px"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp ${year}</h3><span class="bootcamp-pace-badge ${cls}">${badge}</span></div>${bar}${stats}${chart}</div>`;
-}
-function pastBootcampYearsHtml(){
-  if(activeUser!=='Kelli')return'';
-  const yrs=new Set();
-  entries.forEach(e=>{if(e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')){const y=parseInt(e.date.slice(0,4));if(y<CUR_YEAR)yrs.add(y);}});
-  return Array.from(yrs).sort((a,b)=>b-a).map(bootcampYearSummaryHtml).join('');
 }
 
 function bootcampCardHtml(isMobile){
@@ -1047,14 +784,12 @@ function bootcampCardHtml(isMobile){
     <div class="bootcamp-marker" style="left:${goalPct}%"><span class="bootcamp-marker-label">250</span></div>
     <div class="bootcamp-marker" style="left:99%;background:#2f6f73"><span class="bootcamp-marker-label">300</span></div>
   </div>`;
-  const lifetimeCount=allEntries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date>=LIFETIME_START&&!e.bootcampOnDemand&&!e.bootcampAway).length;
   const stats=`<div class="bootcamp-stats">
     <div class="bootcamp-stat"><div class="bs-val">${s.attended}</div><div class="bs-lbl">Attended</div></div>
     <div class="bootcamp-stat"><div class="bs-val">${s.needed250>0?s.needed250:'✓'}</div><div class="bs-lbl">Needed for 250</div></div>
     <div class="bootcamp-stat"><div class="bs-val">${s.remaining}</div><div class="bs-lbl">Open days left</div></div>
-    <div class="bootcamp-stat"><div class="bs-val">${LIFETIME_BASE+lifetimeCount}</div><div class="bs-lbl">Lifetime 🏠</div></div>
   </div>`;
-  const chart=`<div class="bootcamp-monthly-title">Monthly attendance</div>${bootcampMonthSvg(s.monthly,s.monthOpen,s.attended,s.monthlyOD,s.monthlyAway)}`;
+  const chart=`<div class="bootcamp-monthly-title">Monthly attendance</div>${bootcampMonthSvg(s.monthly,s.monthOpen,s.attended)}`;
   if(isMobile){
     return`<div style="padding:14px 16px"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp 2026</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
   }
@@ -1064,66 +799,19 @@ function bootcampCardHtml(isMobile){
 function renderBootcampGoal(){
   const dc=document.getElementById('desktopBootcampCard');
   const mc=document.getElementById('mobileBootcampCard');
-  const dcPR=document.getElementById('desktopPRCounterCard');
-  const mcPR=document.getElementById('mobilePRCounterCard');
   const show=activeUser==='Kelli';
   if(dc){dc.style.display=show?'':'none';if(show)dc.innerHTML=bootcampCardHtml(false);}
   if(mc){mc.style.display=show?'':'none';if(show)mc.innerHTML=bootcampCardHtml(true);}
-  if(dcPR){dcPR.style.display=show?'':'none';if(show)dcPR.innerHTML=prCounterCardHtml();}
-  if(mcPR){mcPR.style.display=show?'':'none';if(show)mcPR.innerHTML=`<div style="padding:14px 16px">${prCounterCardHtml()}</div>`;}
-  const prTabBtn=document.getElementById('dprTabBtn');
-  if(prTabBtn)prTabBtn.style.display=show?'':'none';
-  const mPRNav=document.getElementById('mobilePRsNavBtn');
-  if(mPRNav)mPRNav.style.display=show?'':'none';
-  // If Elliott is currently on the PR tab, switch to Today
-  if(!show){
-    const prMobileTab=document.getElementById('mobilePRs');
-    if(prMobileTab&&prMobileTab.classList.contains('active'))setMobileTab('mobileToday');
-    const prDesktopPanel=document.getElementById('dprTab');
-    if(prDesktopPanel&&prDesktopPanel.classList.contains('active'))setDesktopTab('dtodayTab');
-  }
-}
-function todayPRsHtml(){
-  const todayPRs=prEntries.filter(p=>p.userName==='Kelli'&&p.date===todayStr);
-  if(!todayPRs.length)return'';
-  const rows=todayPRs.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border)">${equipBadgeHtml(p.prEquipment,true)}<span style="font-size:13px;font-weight:600;flex:1">${p.prMovement}</span><span style="font-size:13px">${prResultText(p)}</span><button class="history-btn-edit" onclick="openPRForm('${p.id}')" style="padding:3px 8px;font-size:11px">Edit</button><button class="history-btn-delete" onclick="removePR('${p.id}')" style="padding:3px 8px;font-size:11px">✕</button></div>`).join('');
-  return`<div class="today-slot" style="grid-column:1/-1"><div class="today-slot-title"><h4>🏆 Today's PRs</h4><button onclick="openPRForm()">+ Log PR</button></div>${rows}</div>`;
 }
 
-function allPRsExpandableHtml(){
-  const count2026=prEntries.filter(p=>p.userName==='Kelli'&&p.date&&p.date.startsWith(String(CUR_YEAR))).length;
-  if(!count2026)return'';
-  const rows=prEntries.filter(p=>p.userName==='Kelli'&&p.date&&p.date.startsWith(String(CUR_YEAR)))
-    .sort((a,b)=>b.date.localeCompare(a.date))
-    .map(p=>{
-      const d=new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
-      return`<div style="display:grid;grid-template-columns:65px 1fr 80px 1fr;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border)">
-        <span style="font-size:11px;color:var(--muted);white-space:nowrap">${d}</span>
-        <span style="font-size:13px;font-weight:600">${p.prMovement}</span>
-        <span>${equipBadgeHtml(p.prEquipment,true)}</span>
-        <span style="font-size:12px;color:var(--text);text-align:right">${prResultText(p)}</span>
-      </div>`;
-    }).join('');
-  return`<div id="prYearExpandable" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${rows}</div>
-<button onclick="togglePRExpand()" id="prExpandBtn" style="margin-top:8px;font-size:12px;color:var(--user-primary);background:none;border:none;cursor:pointer;padding:0;font-weight:600">▶ Show ${count2026} PRs this year</button>`;
-}
-window.togglePRExpand=function(){
-  const el=document.getElementById('prYearExpandable');
-  const btn=document.getElementById('prExpandBtn');
-  if(!el||!btn)return;
-  const open=el.style.display!=='none';
-  el.style.display=open?'none':'block';
-  const count2026=prEntries.filter(p=>p.userName==='Kelli'&&p.date&&p.date.startsWith(String(CUR_YEAR))).length;
-  btn.textContent=(open?'▶ Show ':'▼ Hide ')+count2026+' PRs this year';
-};
-function renderDesktopToday(){renderBootcampGoal();document.getElementById('todayGrid').innerHTML=desktopTodaySlotHtml('workout','Workout')+desktopTodaySlotHtml('sauna','Sauna Today')+(activeUser==='Kelli'?todayPRsHtml():'');}
+function renderDesktopToday(){renderBootcampGoal();document.getElementById('todayGrid').innerHTML=desktopTodaySlotHtml('workout','Workout')+desktopTodaySlotHtml('sauna','Sauna Today');}
 
 function mobileTodaySlotHtml(type,title){const icon=type==='morning'?'🌅':type==='sauna'?'🔥':type==='workout'?'🏋️':'🌙';if(type==='workout'){const wEntries=entries.filter(e=>e.date===todayStr&&e.entryType==='workout');const rows=wEntries.map(e=>`<div style="padding:8px 0;border-top:1px solid var(--border)">${workoutBadgesHtml(e)||'<span style="font-size:13px;color:var(--muted)">No type</span>'}<div style="display:flex;gap:5px;margin-top:6px"><button class="history-btn-edit" onclick="startEdit('${e.id}')">Edit</button><button class="history-btn-delete" onclick="removeEntry('${e.id}')">Delete</button></div>${e.notes?`<div class="today-note">${escapeHtml(e.notes)}</div>`:''}</div>`).join('');return`<div class="mobile-today-slot"><h4>${icon} ${title}<button onclick="openSlot('workout')">Add</button></h4>${wEntries.length?rows:'<div style="font-size:13px;color:var(--muted)">No workout logged.</div>'}</div>`;}const entry=entries.find(e=>e.date===todayStr&&e.entryType===type);if(!entry)return`<div class="mobile-today-slot"><h4>${icon} ${title}<button onclick="openSlot('${type}')">Add</button></h4><div style="font-size:13px;color:var(--muted)">No entry yet.</div></div>`;if(type==='sauna'){const tw=countSaunaInWeek(0),met=tw>=saunaWeeklyGoal();const dots=Array.from({length:saunaWeeklyGoal()},(_,i)=>`<div class="week-dot ${i<tw?(met?'goal-met':'filled'):''}"></div>`).join('');return`<div class="mobile-today-slot"><h4>${icon} ${title}<button onclick="startEdit('${entry.id}')">Edit</button></h4><div class="mobile-sauna-main">${entry.saunaMinutes||'—'} min</div><div class="mobile-sauna-sub">Red light: ${entry.redLightUsed?'Yes':'No'}${!isBlank(entry.saunaTemp)?` · ${entry.saunaTemp}°F`:''}</div><div class="week-goal-bar"><div class="week-goal-label">This week ${tw}/${saunaWeeklyGoal()}</div><div class="week-goal-dots">${dots}</div></div>${entry.notes?`<div class="today-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}const bv=baselineValues;const primary=type==='morning'?(activeUser==='Elliott'?[{label:'Sleep',key:'sleepDuration',baseline:bv.sleepDuration,kind:'higher_better',fmtVal:fmtMins},{label:'Deep Sleep',key:'sleepDeep',baseline:{low:bv.sleepDeepTypicalLow,high:bv.sleepDeepTypicalHigh},kind:'range',fmtVal:fmtMins},{label:'RHR',key:'restingHr',baseline:bv.restingHr,kind:'lower_better'}]:[{label:'Sleep',key:'sleepScore',baseline:bv.sleepScore,kind:'higher_better'},{label:'HRV',key:'hrv',baseline:{low:bv.hrvTypicalLow,high:bv.hrvTypicalHigh},kind:'range'},{label:'RHR',key:'restingHr',baseline:bv.restingHr,kind:'lower_better'}]).filter(x=>!isBlank(entry[x.key])):[];const secondary=[...(type==='morning'?[{label:'Body Bat.',key:'bodyBattery'},{label:'Resp',key:'respiration'},{label:'SpO2',key:'pulseOx'},{label:'Weight',key:'weight'},{label:'Self Sleep',key:'sleepSelf'},{label:'Joint sore',key:'jointSoreness'}]:[{label:'Joint sore',key:'jointSoreness'}]),{label:'Energy',key:'energy'},{label:'Stress',key:'stress'},{label:'Muscle',key:'muscleSoreness'}].filter(x=>!isBlank(entry[x.key]));const primaryHtml=primary.length?`<div class="mobile-prominent-grid">${primary.map(x=>`<div class="mobile-prominent-metric"><div class="mobile-prominent-label">${x.label}</div><div class="mobile-prominent-value">${x.fmtVal?x.fmtVal(entry[x.key]):fmt(entry[x.key])}</div><div class="mobile-prominent-delta">${deltaChip(x.kind,entry[x.key],x.baseline)}</div></div>`).join('')}</div>`:'';const secondaryHtml=secondary.length?`<div class="mobile-secondary-grid">${secondary.map(x=>`<div class="mobile-secondary-metric"><div class="mobile-secondary-label">${x.label}</div><div class="mobile-secondary-value">${fmt(entry[x.key])}</div></div>`).join('')}</div>`:'';return`<div class="mobile-today-slot"><h4>${icon} ${title}<button onclick="startEdit('${entry.id}')">Edit</button></h4>${primaryHtml}${secondaryHtml}${workoutBadgesHtml(entry)}${entry.notes?`<div class="today-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}
-function renderMobileToday(){renderBootcampGoal();const todayPRs=prEntries.filter(p=>p.userName==='Kelli'&&p.date===todayStr);const prSlot=activeUser==='Kelli'&&todayPRs.length?`<div class="mobile-today-slot">${todayPRsHtml()}</div>`:'';document.getElementById('mobileTodaySlots').innerHTML=mobileTodaySlotHtml('workout','Workout')+mobileTodaySlotHtml('sauna','Sauna Today')+prSlot;}
+function renderMobileToday(){renderBootcampGoal();document.getElementById('mobileTodaySlots').innerHTML=mobileTodaySlotHtml('workout','Workout')+mobileTodaySlotHtml('sauna','Sauna Today');}
 
 // ─── History ──────────────────────────────────────────────────────────────────
 function historyItemsHtml(isMobile=false){if(!entries.length)return'<div style="font-size:13px;color:var(--muted);padding:12px">No entries yet.</div>';const byDate=new Map();sortedDesc().forEach(e=>{if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e);});return Array.from(byDate.entries()).map(([date,dayEntries])=>{const eHtml=dayEntries.map(entry=>{const type=entry.entryType||'morning',icon=type==='morning'?'🌅':type==='sauna'?'🔥':type==='workout'?'🏋️':'🌙',lbl=type==='morning'?'Morning':type==='sauna'?'Sauna':type==='workout'?'Workout':'Bedtime';const m=[];if(activeUser==='Elliott'){if(!isBlank(entry.sleepDuration))m.push(`😴 ${fmtMins(entry.sleepDuration)}`);if(!isBlank(entry.sleepDeep))m.push(`🌑 ${fmtMins(entry.sleepDeep)} deep`);}else{if(!isBlank(entry.sleepScore))m.push(`😴 ${entry.sleepScore}`);if(!isBlank(entry.hrv))m.push(`📉 ${entry.hrv}`);}if(!isBlank(entry.restingHr))m.push(`❤️ ${entry.restingHr}`);if(!isBlank(entry.bodyBattery))m.push(`🔋 ${entry.bodyBattery}`);if(!isBlank(entry.respiration))m.push(`🫁 ${entry.respiration}`);if(!isBlank(entry.pulseOx))m.push(`🩸 ${entry.pulseOx}%`);if(!isBlank(entry.weight))m.push(`⚖️ ${entry.weight}`);if(!isBlank(entry.energy))m.push(`⚡ ${entry.energy}`);if(!isBlank(entry.stress))m.push(`🧠 ${entry.stress}`);if(!isBlank(entry.muscleSoreness))m.push(`💪 ${entry.muscleSoreness}`);if(!isBlank(entry.jointSoreness))m.push(`🦴 ${entry.jointSoreness}`);if(!isBlank(entry.saunaMinutes))m.push(`🔥 ${entry.saunaMinutes}m`);if(!isBlank(entry.saunaTemp))m.push(`🌡️ ${entry.saunaTemp}°F`);if(entry.redLightUsed)m.push('🔴');if(entry.workouts)m.push(`🏃 ${entry.workouts}`);if(!isBlank(entry.cyclingMiles))m.push(`🚴 ${entry.cyclingMiles}mi`);const btns=`<div style="display:flex;gap:6px"><button class="history-btn-edit" onclick="startEdit('${entry.id}')">Edit</button><button class="history-btn-delete" onclick="removeEntry('${entry.id}')">Delete</button></div>`;if(isMobile)return`<div class="mobile-history-entry"><div class="mobile-history-type"><span>${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="mobile-history-metrics history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="mobile-history-note history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;return`<div class="history-entry"><div class="history-entry-head"><span class="history-entry-type">${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}).join('');if(isMobile)return`<div class="mobile-history-item"><div class="mobile-history-date">${shortDate(date)}</div>${eHtml}</div>`;return`<div class="history-item"><div class="history-date">${longDate(date)}</div>${eHtml}</div>`;}).join('');}
-function renderHistory(){const py=pastBootcampYearsHtml();document.getElementById('historyList').innerHTML=py+historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=(py?`<div style="padding:12px 16px 0">${py}</div>`:'')+historyItemsHtml(true);}
+function renderHistory(){document.getElementById('historyList').innerHTML=historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=historyItemsHtml(true);}
 
 // ─── Charts ───────────────────────────────────────────────────────────────────
 function filterByRange(rows,range){if(range==='all'||!rows.length)return rows;const cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));return rows.filter(r=>new Date(r.date.slice(0,10)+'T12:00:00')>=cutoff);}
@@ -1198,13 +886,12 @@ function renderChartLegends(d){
   const hasAny=(datasets,label)=>datasets.some(ds=>ds.label===label&&ds.data.length>0);
   const sw=(c,r)=>`<span class="swatch" style="background:${c};${r?'border-radius:2px':''}"></span>`;
   const mSw=(c,r)=>`<span style="display:inline-block;width:10px;height:10px;border-radius:${r?'2px':'50%'};background:${c};margin-right:3px"></span>`;
-  const hasMetric=(datasets,label)=>datasets.some(ds=>(ds.label===label||ds.label===label+' (Garmin)')&&ds.data.length>0);
   const pItems=[];
-  if(hasMetric(d.primary,'Sleep'))pItems.push(`<span class="legend-item">${sw(p.p1)}Sleep</span>`);
-  if(hasMetric(d.primary,'HRV'))pItems.push(`<span class="legend-item">${sw(p.p2)}HRV</span>`);
+  if(hasAny(d.primary,'Sleep'))pItems.push(`<span class="legend-item">${sw(p.p1)}Sleep</span>`);
+  if(hasAny(d.primary,'HRV'))pItems.push(`<span class="legend-item">${sw(p.p2)}HRV</span>`);
   const mpItems=[];
-  if(hasMetric(d.primary,'Sleep'))mpItems.push(`<span>${mSw(p.p1)}Sleep</span>`);
-  if(hasMetric(d.primary,'HRV'))mpItems.push(`<span>${mSw(p.p2)}HRV</span>`);
+  if(hasAny(d.primary,'Sleep'))mpItems.push(`<span>${mSw(p.p1)}Sleep</span>`);
+  if(hasAny(d.primary,'HRV'))mpItems.push(`<span>${mSw(p.p2)}HRV</span>`);
   const saLeg=`<span class="legend-item">${sw(p.saunaOn,true)}Red light on</span><span class="legend-item">${sw(p.saunaOff,true)}No red light</span>`;
   const msaLeg=`<span>${mSw(p.saunaOn,true)}Red light on</span><span>${mSw(p.saunaOff,true)}No red light</span>`;
   const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
@@ -1213,355 +900,11 @@ function renderChartLegends(d){
 }
 function renderDesktopCharts(){const d=getChartDatasets();renderChartLegends(d);drawChart('primaryChart',d.primary,0,100,chartRange);drawSaunaChart('saunaBarChart',chartRange);}
 function renderMobileCharts(){const d=getChartDatasets();renderChartLegends(d);drawChart('mobilePrimaryChart',d.primary,0,100,mobileChartRange);drawSaunaChart('mobileSaunaChart',mobileChartRange);}
-// ─── PR Logic ─────────────────────────────────────────────────────────────────
-let prEntries=[]; // separate from allEntries — stored in localStorage
-const PR_STORAGE='srt-pr-entries-v1';
-function loadPREntries(){
-  const RENAMES={'DB Snatch':'Snatch','DB Hex Press':'Hex Press','DB One Arm Row':'One Arm Row','DB Single Arm Row':'Single Arm Row','DB Chest Press':'Chest Press','DB RDL':'RDL','DB Goblet Squat':'Goblet Squat','DB Front Squat':'Front Squat','DB Squat':'Squat','DB Split Squat':'Split Squat','DB Deadlift':'Deadlift','Contralateral DB Lunge':'Contralateral Lunge','DB Reverse Lunge':'Reverse Lunge','DB Front Lunge':'Front Lunge','Single DB Russian Twist':'Russian Twist',"DB Farmer's Carry":"Farmer's Carry",'OH Tricep Press':'Overhead Tricep Press','OH Carry':'Overhead Carry'};
-  try{const raw=localStorage.getItem(PR_STORAGE);const stored=raw?JSON.parse(raw):[];
-  stored.forEach(p=>{if(p.prMovement&&RENAMES[p.prMovement])p.prMovement=RENAMES[p.prMovement];});
-  const storedIds=new Set(stored.map(p=>p.id));const merged=[...stored,...seedPRs.filter(s=>!storedIds.has(s.id))];return merged;}catch{return structuredClone(seedPRs);}
-}
-function savePREntries(){localStorage.setItem(PR_STORAGE,JSON.stringify(prEntries));}
-
-let selectedPREquip='';
-let selectedPRResultType='weight_reps';
-let editingPRId=null;
-
-function equipBadgeHtml(equip,small=false){const map={Dumbbell:'db',Barbell:'bb',Bodyweight:'bw',Other:'other'};const cls=map[equip]||'other';const label=equip||'?';return`<span class="pr-badge ${cls}"${small?' style="font-size:9px;padding:1px 5px"':''}>${label}</span>`;}
-
-function prResultText(pr){
-  const repWord=n=>n===1?'rep':'reps';
-  const unitLabel={'in':'in','ft':'ft','cm':'cm','m':'m'};
-  if(pr.prResultType==='timed')return`${pr.prTime||'—'}${pr.prWeight?` of ${pr.prWeight} lbs`:''}`;
-  if(pr.prResultType==='count')return`${pr.prCount||'—'} ${repWord(Number(pr.prCount))}${pr.prWeight?` of ${pr.prWeight} lbs`:''}`;
-  if(pr.prResultType==='height_dist')return pr.prHeight!=null?`${pr.prHeight} ${unitLabel[pr.prHeightUnit||'in']||pr.prHeightUnit||'in'}`:'—';
-  const parts=[];
-  if(pr.prReps!=null&&pr.prReps!=='')parts.push(`${pr.prReps} ${repWord(Number(pr.prReps))}`);
-  if(pr.prWeight!=null&&pr.prWeight!=='')parts.push(`of ${pr.prWeight} lbs`);
-  return parts.join(' ')||'—';
-}
-
-let prTypeaheadReady=false;
-function setupPRMovementTypeahead(initialValue=''){
-  const input=document.getElementById('prMovementInput');
-  const hidden=document.getElementById('prMovement');
-  const dropdown=document.getElementById('prMovementDropdown');
-  if(!input)return;
-  input.value=initialValue;
-  hidden.value=initialValue;
-  document.getElementById('prNewMovementWrap').style.display='none';
-  dropdown.style.display='none';
-
-  if(!prTypeaheadReady){
-    prTypeaheadReady=true;
-    let focusIdx=-1;
-    let suppressBlur=false;
-
-    function allMovementsForSearch(){
-      const all=getAllMovements().map(m=>({...m}));
-      const allNames=new Set(all.map(m=>m.name.toLowerCase()));
-      prEntries.forEach(p=>{if(p.prMovement&&!allNames.has(p.prMovement.toLowerCase())){all.push({name:p.prMovement,category:p.prCategory||'Core & Other'});allNames.add(p.prMovement.toLowerCase());}});
-      return all.sort((a,b)=>a.name.localeCompare(b.name));
-    }
-
-    function selectItem(name,isNew=false){
-      if(isNew){
-        input.value=name;hidden.value='__new__';
-        document.getElementById('prNewMovementWrap').style.display='block';
-      } else {
-        input.value=name;hidden.value=name;
-        document.getElementById('prNewMovementWrap').style.display='none';
-      }
-      dropdown.style.display='none';
-      suppressBlur=false;
-    }
-
-    function showDropdown(query){
-      const q=(query||'').trim().toLowerCase();
-      const all=allMovementsForSearch();
-      const matches=q?all.filter(m=>m.name.toLowerCase().includes(q)):all.slice(0,16);
-      const exactMatch=all.find(m=>m.name.toLowerCase()===q);
-      dropdown.innerHTML='';focusIdx=-1;
-      matches.forEach(m=>{
-        const el=document.createElement('div');
-        el.className='pr-dropdown-item';
-        el.innerHTML=`<span>${m.name}</span><span class="pr-dd-cat">${m.category}</span>`;
-        // Both mousedown (desktop) and touchend (mobile)
-        const pick=e=>{e.preventDefault();e.stopPropagation();selectItem(m.name);};
-        el.addEventListener('mousedown',pick);
-        el.addEventListener('touchend',pick);
-        el.addEventListener('touchstart',()=>{suppressBlur=true;},{passive:true});
-        dropdown.appendChild(el);
-      });
-      if(q&&!exactMatch){
-        const raw=query.trim();
-        const el=document.createElement('div');
-        el.className='pr-dropdown-create';
-        el.textContent=`+ Create "${raw}"`;
-        const pick=e=>{e.preventDefault();e.stopPropagation();selectItem(raw,true);};
-        el.addEventListener('mousedown',pick);
-        el.addEventListener('touchend',pick);
-        el.addEventListener('touchstart',()=>{suppressBlur=true;},{passive:true});
-        dropdown.appendChild(el);
-      }
-      dropdown.style.display=(matches.length||(!exactMatch&&q))?'block':'none';
-    }
-
-    input.addEventListener('input',()=>{hidden.value='';document.getElementById('prNewMovementWrap').style.display='none';showDropdown(input.value);});
-    input.addEventListener('focus',()=>showDropdown(input.value));
-    input.addEventListener('touchstart',()=>{setTimeout(()=>showDropdown(input.value),50);},{passive:true});
-    input.addEventListener('blur',()=>{if(suppressBlur)return;setTimeout(()=>{if(!suppressBlur)dropdown.style.display='none';},300);});
-    dropdown.addEventListener('touchstart',()=>{suppressBlur=true;},{passive:true});
-    dropdown.addEventListener('touchend',()=>{setTimeout(()=>{suppressBlur=false;},400);});
-    input.addEventListener('keydown',e=>{
-      const items=dropdown.querySelectorAll('.pr-dropdown-item,.pr-dropdown-create');
-      if(!items.length)return;
-      if(e.key==='ArrowDown'){e.preventDefault();focusIdx=Math.min(focusIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('focused',i===focusIdx));}
-      else if(e.key==='ArrowUp'){e.preventDefault();focusIdx=Math.max(focusIdx-1,0);items.forEach((el,i)=>el.classList.toggle('focused',i===focusIdx));}
-      else if(e.key==='Enter'&&focusIdx>=0){e.preventDefault();items[focusIdx]?.dispatchEvent(new MouseEvent('mousedown'));}
-      else if(e.key==='Escape'){dropdown.style.display='none';}
-    });
-  }
-}
-
-function setPREquip(equip){
-  selectedPREquip=equip;
-  document.querySelectorAll('.pr-equip-chip').forEach(c=>c.classList.toggle('selected',c.dataset.equip===equip));
-}
-function setPRResultType(type){
-  selectedPRResultType=type;
-  document.querySelectorAll('.pr-result-type-chip').forEach(c=>c.classList.toggle('selected',c.dataset.rtype===type));
-  document.getElementById('prWeightRepsWrap').style.display=type==='weight_reps'?'':'none';
-  document.getElementById('prTimedWrap').style.display=type==='timed'?'':'none';
-  document.getElementById('prCountWrap').style.display=type==='count'?'':'none';
-  document.getElementById('prHeightWrap').style.display=type==='height_dist'?'':'none';
-}
-
-function openPRForm(id=null){
-  editingPRId=id;
-  setPREquip('Dumbbell');
-  setPRResultType('weight_reps');
-  document.getElementById('prNewMovementWrap').style.display='none';
-  document.getElementById('prWeight').value='';
-  document.getElementById('prReps').value='';
-  document.getElementById('prTime').value='';
-  document.getElementById('prCount').value='';
-  document.getElementById('prHeight').value='';
-  document.getElementById('prHeightUnit').value='in';
-  document.getElementById('prNote').value='';
-  document.getElementById('date').value=todayStr;
-  if(id){
-    const pr=prEntries.find(p=>p.id===id);if(!pr)return;
-    setupPRMovementTypeahead(pr.prMovement||'');
-    setPREquip(pr.prEquipment||'Dumbbell');
-    setPRResultType(pr.prResultType||'weight_reps');
-    document.getElementById('date').value=pr.date||todayStr;
-    document.getElementById('prWeight').value=pr.prWeight??'';
-    document.getElementById('prReps').value=pr.prReps??'';
-    document.getElementById('prTime').value=pr.prTime||'';
-    document.getElementById('prCount').value=pr.prCount||'';
-    document.getElementById('prHeight').value=pr.prHeight??'';
-    document.getElementById('prHeightUnit').value=pr.prHeightUnit||'in';
-    document.getElementById('prNote').value=pr.prNote||'';
-    document.getElementById('entryModalTitle').textContent='Edit PR · Kelli';
-  } else {
-    setupPRMovementTypeahead('');
-    document.getElementById('entryModalTitle').textContent='Log PR · Kelli';
-  }
-  window._prFormOpening=true;
-  setEntryType('pr');
-  window._prFormOpening=false;
-  openModal('entryModal');
-}
-window.openPRForm=openPRForm;
-
-function savePR(){
-  const hiddenVal=document.getElementById('prMovement').value;
-  const inputVal=document.getElementById('prMovementInput').value.trim();
-  let movName='',movCat='Core & Other';
-  if(hiddenVal==='__new__'||(!hiddenVal&&inputVal)){
-    movName=inputVal;
-    movCat=document.getElementById('prNewCategory').value||'Core & Other';
-    if(!movName){alert('Enter a movement name.');return;}
-    const customs=getCustomMovements();
-    if(!customs.find(m=>m.name===movName)&&!BUILTIN_MOVEMENTS.find(m=>m.name===movName)){customs.push({name:movName,category:movCat});saveCustomMovements(customs);}
-  } else {
-    movName=hiddenVal||inputVal;
-    movCat=getMovementCategory(movName)||'Core & Other';
-  }
-  if(!movName){alert('Select or create a movement.');return;}
-  if(!selectedPREquip){alert('Select equipment.');return;}
-  const pr={
-    id:editingPRId||crypto.randomUUID(),
-    date:document.getElementById('date').value||null,
-    entryType:'pr',userName:'Kelli',
-    prMovement:movName,prCategory:movCat,prEquipment:selectedPREquip,
-    prResultType:selectedPRResultType,
-    prWeight:document.getElementById('prWeight').value!==''?Number(document.getElementById('prWeight').value):null,
-    prReps:document.getElementById('prReps').value!==''?Number(document.getElementById('prReps').value):null,
-    prTime:document.getElementById('prTime').value||'',
-    prCount:document.getElementById('prCount').value||'',
-    prHeight:document.getElementById('prHeight').value!==''?Number(document.getElementById('prHeight').value):null,
-    prHeightUnit:document.getElementById('prHeightUnit').value||'in',
-    prNote:document.getElementById('prNote').value.trim()
-  };
-  const idx=prEntries.findIndex(p=>p.id===pr.id);
-  if(idx>=0)prEntries[idx]=pr;else prEntries.push(pr);
-  savePREntries();
-  closeModal('entryModal');
-  renderPRs();
-  renderPRCounterCard();
-}
-
-function removePR(id){if(!confirm('Delete this PR?'))return;prEntries=prEntries.filter(p=>p.id!==id);savePREntries();renderPRs();renderPRCounterCard();}
-window.removePR=removePR;
-
-const PR_EQUIP_FILTER_KEY='srt-pr-equip-filter';
-function getPREquipFilter(){try{const raw=localStorage.getItem(PR_EQUIP_FILTER_KEY);return raw?JSON.parse(raw):['Dumbbell','Bodyweight','Other'];}catch{return['Dumbbell','Bodyweight','Other'];}}
-function savePREquipFilter(arr){localStorage.setItem(PR_EQUIP_FILTER_KEY,JSON.stringify(arr));}
-
-function prFilterHtml(){
-  const active=getPREquipFilter();
-  return`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center">
-    <span style="font-size:12px;color:var(--muted);font-weight:600">Show:</span>
-    ${PR_EQUIPMENT.map(e=>`<label style="display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;user-select:none">
-      <input type="checkbox" data-equip-filter="${e}" ${active.includes(e)?'checked':''} style="accent-color:var(--user-primary);width:16px;height:16px" />
-      ${e}
-    </label>`).join('')}
-  </div>`;
-}
-
-function prListHtml(scope='desktop'){
-  const active=getPREquipFilter();
-  const prs=prEntries.filter(p=>p.userName==='Kelli'&&active.includes(p.prEquipment));
-  const filterHtml=prFilterHtml();
-  if(!prs.length)return filterHtml+'<div style="font-size:13px;color:var(--muted);padding:12px">No PRs match the current filter.</div>';
-  const out=[filterHtml];
-  PR_CATEGORIES.forEach(cat=>{
-    const catPRs=prs.filter(p=>p.prCategory===cat);if(!catPRs.length)return;
-    const catId=scope+'-prcat-'+cat.replace(/[^a-z]/gi,'-');
-    const byMovement=new Map();
-    catPRs.forEach(p=>{if(!byMovement.has(p.prMovement))byMovement.set(p.prMovement,[]);byMovement.get(p.prMovement).push(p);});
-    const sortedMovements=[...byMovement.keys()].sort();
-    const bodyRows=[];
-    sortedMovements.forEach(mov=>{
-      const movPRs=byMovement.get(mov);
-      const byEquip=new Map();
-      movPRs.forEach(p=>{if(!byEquip.has(p.prEquipment))byEquip.set(p.prEquipment,[]);byEquip.get(p.prEquipment).push(p);});
-      [...byEquip.keys()].sort().forEach(equip=>{
-        const equipPRs=byEquip.get(equip);
-        equipPRs.sort((a,b)=>{
-          if(a.prResultType==='weight_reps'){const wDiff=(b.prWeight||0)-(a.prWeight||0);return wDiff!==0?wDiff:(b.prReps||0)-(a.prReps||0);}
-          if(a.prResultType==='height_dist')return(b.prHeight||0)-(a.prHeight||0);
-          if(a.prResultType==='count')return(Number(b.prCount)||0)-(Number(a.prCount)||0);
-          if(a.prResultType==='timed')return(b.prTime||'')>(a.prTime||'')?-1:1;
-          return 0;
-        });
-        const rows=equipPRs.map(p=>{
-          const d=(!p.date||p.date<'2020-01-01')?'Date unknown':new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-          const dateCls=(!p.date||p.date<'2020-01-01')?'pr-unknown-date':'pr-date';
-          return`<div class="pr-row">
-            <span class="pr-result">${prResultText(p)}</span>
-            <span class="${dateCls}">${d}</span>
-            <button class="history-btn-edit" onclick="openPRForm('${p.id}')" style="padding:3px 8px;font-size:11px">Edit</button>
-            <button class="history-btn-delete" onclick="removePR('${p.id}')" style="padding:3px 8px;font-size:11px">✕</button>
-          </div>`;
-        }).join('');
-        bodyRows.push(`<div class="pr-movement-block"><div class="pr-movement-name">${mov} ${equipBadgeHtml(equip)}</div>${rows}</div>`);
-      });
-    });
-    out.push(`<div class="pr-category-block">
-      <div class="pr-category-title" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="togglePRCategory('${catId}')">
-        <span>${cat}</span><span id="${catId}-icon" style="font-size:12px;color:var(--muted)">▶</span>
-      </div>
-      <div id="${catId}" style="display:none">${bodyRows.join('')}</div>
-    </div>`);
-  });
-  return out.join('');
-}
-
-window.exportPRData=function(){
-  const prs=prEntries.filter(p=>p.userName==='Kelli');
-  if(!prs.length){alert('No PR data to export.');return;}
-  const headers=['date','movement','category','equipment','result_type','weight_lbs','reps','time','count','height','height_unit','note'];
-  const rows=prs.map(p=>[
-    p.date||'',p.prMovement||'',p.prCategory||'',p.prEquipment||'',p.prResultType||'',
-    p.prWeight??'',p.prReps??'',p.prTime||'',p.prCount||'',p.prHeight??'',p.prHeightUnit||'',
-    (p.prNote||'').replace(/,/g,';')
-  ].join(','));
-  const csv=[headers.join(','),...rows].join('\n');
-  // Try file download first, fall back to clipboard
-  try{
-    const blob=new Blob([csv],{type:'text/csv'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='kelli_prs.csv';a.click();
-    URL.revokeObjectURL(url);
-  }catch(e){
-    navigator.clipboard.writeText(csv).then(()=>alert(`${prs.length} PRs copied to clipboard as CSV. Paste into Notes or email to yourself.`)).catch(()=>alert(csv));
-  }
-};
-window.togglePRCategory=function(id){
-  const el=document.getElementById(id);
-  const icon=document.getElementById(id+'-icon');
-  if(!el)return;
-  const open=el.style.display!=='none';
-  el.style.display=open?'none':'block';
-  if(icon)icon.textContent=open?'▶':'▼';
-};
-
-function renderPRs(){
-  const d=document.getElementById('desktopPRList');if(d){d.innerHTML=prListHtml('desktop');wireEquipFilter(d);}
-  const m=document.getElementById('mobilePRList');if(m){m.innerHTML=prListHtml('mobile');wireEquipFilter(m);}
-}
-
-
-
-
-
-function wireEquipFilter(container){
-  container.querySelectorAll('[data-equip-filter]').forEach(cb=>{
-    cb.addEventListener('change',()=>{
-      const active=getPREquipFilter();
-      const equip=cb.dataset.equipFilter;
-      const newActive=cb.checked?[...active,equip]:active.filter(e=>e!==equip);
-      savePREquipFilter(newActive);
-      renderPRs();
-    });
-  });
-}
-
-function prCounterCardHtml(){
-  if(activeUser!=='Kelli')return'';
-  const count2026=prEntries.filter(p=>p.userName==='Kelli'&&p.date&&p.date.startsWith(String(CUR_YEAR))).length;
-  const barW=count2026===0?0:Math.min(100,Math.round((count2026/Math.max(count2026,20))*100));
-  return`<div class="pr-counter-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <h3 style="margin:0;font-size:16px">🏆 PRs in ${CUR_YEAR}</h3>
-      <span style="font-size:22px;font-weight:800;color:var(--plum)">${count2026}</span>
-    </div>
-    <div class="pr-counter-bar-track"><div class="pr-counter-bar-fill" style="width:${barW}%"></div></div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:2px">${count2026} personal record${count2026===1?'':'s'} set this year</div>
-    ${allPRsExpandableHtml()}
-  </div>`;
-}
-
-function renderPRCounterCard(){
-  if(activeUser!=='Kelli')return;
-  const dc=document.getElementById('desktopBootcampCard');
-  const mc=document.getElementById('mobileBootcampCard');
-  // Insert PR counter before BBC card (or after if no BBC)
-  const dcPR=document.getElementById('desktopPRCounterCard');
-  const mcPR=document.getElementById('mobilePRCounterCard');
-  if(dcPR)dcPR.innerHTML=prCounterCardHtml();
-  if(mcPR)mcPR.innerHTML=prCounterCardHtml();
-}
-
-function renderAll(){renderStats();renderBaselines();renderDesktopToday();renderMobileToday();renderHistory();renderPRs();renderPRCounterCard();renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();}
+function renderAll(){renderStats();renderBaselines();renderDesktopToday();renderMobileToday();renderHistory();renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();}
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
-function setDesktopTab(id){document.querySelectorAll('.desktop-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.dtab===id));document.querySelectorAll('.desktop-tab-panel').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='dchartsTab')setTimeout(renderDesktopCharts,0);if(id==='dprTab')renderPRs();}
-function setMobileTab(id){document.querySelectorAll('.mobile-tab').forEach(t=>t.classList.toggle('active',t.id===id));document.querySelectorAll('.mobile-nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='mobileCharts')setTimeout(renderMobileCharts,0);if(id==='mobilePRs')renderPRs();window.scrollTo(0,0);}
+function setDesktopTab(id){document.querySelectorAll('.desktop-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.dtab===id));document.querySelectorAll('.desktop-tab-panel').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='dchartsTab')setTimeout(renderDesktopCharts,0);}
+function setMobileTab(id){document.querySelectorAll('.mobile-tab').forEach(t=>t.classList.toggle('active',t.id===id));document.querySelectorAll('.mobile-nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='mobileCharts')setTimeout(renderMobileCharts,0);window.scrollTo(0,0);}
 
 // ─── Modals ───────────────────────────────────────────────────────────────────
 const openModal=id=>document.getElementById(id).classList.add('open');
@@ -1570,16 +913,9 @@ const closeModal=id=>document.getElementById(id).classList.remove('open');
 // ─── Entry form ───────────────────────────────────────────────────────────────
 function setEntryType(type){
   currentEntryType=type;
-  if(type==='pr'&&!window._prFormOpening){editingPRId=null;setPREquip('Dumbbell');setPRResultType('weight_reps');setupPRMovementTypeahead('');}
   document.querySelectorAll('.entry-type-btn').forEach(b=>b.classList.toggle('active',b.dataset.entryType===type));
   ALL_FIELD_WRAPS.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=TYPE_FIELDS[type]?.includes(id)?'':'none';});
   if(type==='bedtime'||type==='workout')rebuildWorkoutChips();
-  // Show date field always
-  const dateWrap=document.getElementById('date')?.closest('div');
-  if(dateWrap)dateWrap.style.display='';
-  // PR entry type button visibility
-  const prBtn=document.getElementById('prEntryTypeBtn');
-  if(prBtn)prBtn.style.display=activeUser==='Kelli'?'':'none';
 }
 function validateField(id){const el=document.getElementById(id),rule=FIELD_RULES[id];if(!el||!rule)return true;const wrap=el.closest('div');if(!wrap||wrap.style.display==='none'){wrap?.classList.remove('field-invalid');return true;}if(!el.value){wrap.classList.remove('field-invalid');return true;}const n=Number(el.value),ok=!isNaN(n)&&n>=rule.min&&n<=rule.max;wrap.classList.toggle('field-invalid',!ok);return ok;}
 function validateForm(){const ok=Object.keys(FIELD_RULES).every(id=>validateField(id));const btn=document.querySelector('#entryForm button[type="submit"]');if(btn)btn.disabled=!ok;return ok;}
@@ -1606,18 +942,15 @@ function getFormData(){
     id:editingId||crypto.randomUUID(),date:document.getElementById('date').value,
     entryType:currentEntryType,timeOfDay:currentEntryType==='morning'?'morning':currentEntryType==='bedtime'?'post_sauna':currentEntryType==='workout'?'workout':'other',
     userName:activeUser,
-    saunaMinutes:currentEntryType==='sauna'?num('saunaMinutes'):'',
-    sleepScore:num('sleepScore'),sleepSelf:num('sleepSelf'),
+    saunaMinutes:num('saunaMinutes'),sleepScore:num('sleepScore'),sleepSelf:num('sleepSelf'),
     hrv:num('hrv'),restingHr:num('restingHr'),bodyBattery:num('bodyBattery'),
     respiration:num('respiration'),pulseOx:num('pulseOx'),weight:num('weight'),
     energy:num('energy'),stress:num('stress'),muscleSoreness:num('muscleSoreness'),jointSoreness:num('jointSoreness'),
-    redLightUsed:currentEntryType==='sauna'&&document.getElementById('redLightUsed').checked,
-    saunaTemp:currentEntryType==='sauna'?num('saunaTemp'):'',
+    redLightUsed:document.getElementById('redLightUsed').checked,
+    saunaTemp:num('saunaTemp'),
     workouts:(isBedtime||isWorkout)?Array.from(selectedWorkouts).join(','):'',
     bootcampTime:hasBurn?document.getElementById('bootcampTime').value||'':'',
     bootcampType:hasBurn?document.getElementById('bootcampType').value||'':"",
-    bootcampOnDemand:hasBurn?!!document.getElementById('bootcampOnDemand').checked:false,
-    bootcampAway:hasBurn?!!document.getElementById('bootcampAway').checked:false,
     cyclingMiles:selectedWorkouts.has('Cycling')?(document.getElementById('cyclingMiles')?.value||''):"",
     notes:document.getElementById('notes').value.trim()
   };
@@ -1635,8 +968,6 @@ function startEdit(id){
   document.getElementById('bootcampTime').value=e.bootcampTime||'16:30';
   if(document.getElementById('cyclingMiles'))document.getElementById('cyclingMiles').value=e.cyclingMiles||'';
   document.getElementById('bootcampType').value=e.bootcampType||'';
-  if(document.getElementById('bootcampOnDemand'))document.getElementById('bootcampOnDemand').checked=!!e.bootcampOnDemand;
-  if(document.getElementById('bootcampAway'))document.getElementById('bootcampAway').checked=!!e.bootcampAway;
   setEntryType(e.entryType||(e.timeOfDay==='post_sauna'?'bedtime':'morning'));
   validateForm();openModal('entryModal');
 }
@@ -1673,16 +1004,13 @@ document.getElementById('cleanupBtn').addEventListener('click',runCleanup);
 document.getElementById('migrateWorkoutsBtn').addEventListener('click',runWorkoutMigration);
 document.getElementById('mobileMigrateWorkoutsBtn').addEventListener('click',runWorkoutMigration);
 document.getElementById('mobileCleanupBtn').addEventListener('click',runCleanup);
-document.getElementById('entryForm').addEventListener('submit',async e=>{e.preventDefault();if(currentEntryType==='pr'){savePR();return;}if(!validateForm()){alert('Fix highlighted fields before saving.');return;}const data=getFormData();const idx=allEntries.findIndex(x=>x.id===data.id);if(idx>=0)allEntries[idx]=data;else allEntries.unshift(data);entries=allEntries.filter(e=>e.userName===activeUser);try{await sbUpsert(data);}catch(err){console.warn('Supabase save failed:',err);alert(`Entry saved locally but failed to sync: ${err.message}. Check your connection or try again.`);}closeModal('entryModal');renderAll();});
-document.querySelectorAll('.pr-equip-chip').forEach(b=>b.addEventListener('click',()=>setPREquip(b.dataset.equip)));
-document.querySelectorAll('.pr-result-type-chip').forEach(b=>b.addEventListener('click',()=>setPRResultType(b.dataset.rtype)));
+document.getElementById('entryForm').addEventListener('submit',async e=>{e.preventDefault();if(!validateForm()){alert('Fix highlighted fields before saving.');return;}const data=getFormData();const idx=allEntries.findIndex(x=>x.id===data.id);if(idx>=0)allEntries[idx]=data;else allEntries.unshift(data);entries=allEntries.filter(e=>e.userName===activeUser);try{await sbUpsert(data);}catch(err){console.warn('Supabase save failed:',err);}closeModal('entryModal');renderAll();});
 Object.keys(FIELD_RULES).forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('input',validateForm);el.addEventListener('blur',validateForm);}});
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
 window.addEventListener('resize',()=>{renderDesktopCharts();if(document.getElementById('mobileCharts').classList.contains('active'))renderMobileCharts();});
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 async function init(){
-  prEntries=loadPREntries();
   const path=GARMIN_PATHS[activeUser]||GARMIN_PATHS.Kelli;
   try{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw 0;garminHistory=await r.json();}catch{garminHistory=[];}
   computeBaselines();
