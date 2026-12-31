@@ -298,6 +298,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="mobile-tab active" id="mobileToday">
     <div id="mobilePRCounterCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileBootcampCard" style="display:none;background:#fff;border-bottom:1px solid var(--border)"></div>
+    <div id="mobileSaunaCard" style="background:#fff;border-bottom:1px solid var(--border)"></div>
     <div id="mobileTodaySlots"></div>
   </div>
   <div class="mobile-tab" id="mobileCharts">
@@ -382,7 +383,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v51</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v52</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -414,6 +415,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="desktop-tab-panel active" id="dtodayTab">
     <div id="desktopPRCounterCard" style="display:none"></div>
     <div id="desktopBootcampCard" style="display:none"></div>
+    <div id="desktopSaunaCard"></div>
     <div class="card">
       <div class="today-grid" id="todayGrid"></div>
     </div>
@@ -657,7 +659,9 @@ const todayStr=localDateStr();
 const STORAGE_KEY='sauna-recovery-tracker-v17';
 const USER_KEY='srt-active-user';
 const API_KEY_STORAGE='sauna-tracker-api-key';
-function saunaWeeklyGoal(){return activeUser==="Elliott"?5:4;}
+function saunaWeeklyGoal(){let v=NaN;try{v=parseInt(localStorage.getItem('srt-sauna-goal-'+activeUser));}catch(e){}return v>=1&&v<=7?v:(activeUser==='Elliott'?5:4);}
+function adjustSaunaGoal(d){const g=Math.min(7,Math.max(1,saunaWeeklyGoal()+d));try{localStorage.setItem('srt-sauna-goal-'+activeUser,String(g));}catch(e){}renderAll();}
+window.adjustSaunaGoal=adjustSaunaGoal;
 
 const SUPABASE_URL='https://gnggxqvmcatqholjxtsz.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZ2d4cXZtY2F0cWhvbGp4dHN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4NjgxOTYsImV4cCI6MjA4OTQ0NDE5Nn0.LZEPVQ5dPpkSihLMiQJLB2vX5oQEpuaSEpz-Mckxe1I';
@@ -1058,7 +1062,100 @@ function bootcampCardHtml(isMobile){
   return`<div class="bootcamp-card"><div class="bootcamp-header"><h3>🏋️ Burn Boot Camp 2026</h3><span class="bootcamp-pace-badge ${s.paceClass}">${paceLabel}</span></div>${bar}${stats}${chart}</div>`;
 }
 
+
+// ─── Sauna over time ──────────────────────────────────────────────────────────
+let saunaMode='weekly';
+function setSaunaMode(m){saunaMode=m;renderBootcampGoal();}
+window.setSaunaMode=setSaunaMode;
+function saunaAllDates(){return new Set(entries.filter(e=>e.entryType==='sauna'||(e.saunaMinutes!==''&&e.saunaMinutes!=null&&Number(e.saunaMinutes)>0)).map(e=>e.date));}
+function saunaWeeksForYear(year){
+  const all=saunaAllDates(),goal=saunaWeeklyGoal();
+  const st=new Date(SAUNA_START_DATE+'T12:00:00');
+  while(st.getDay()!==1)st.setDate(st.getDate()+1);
+  const todayS=localDateStr(new Date());
+  const yS=year+'-01-01',yE=year+'-12-31';
+  const mon=new Date(st);const weeks=[];
+  while(true){
+    const ws=localDateStr(mon);
+    const sun=new Date(mon);sun.setDate(mon.getDate()+6);const we=localDateStr(sun);
+    if(ws>todayS||ws>yE)break;
+    if(we>=yS){let c=0;all.forEach(d=>{if(d>=ws&&d<=we)c++;});weeks.push({ws,we,count:c,done:we<todayS,goal});}
+    mon.setDate(mon.getDate()+7);
+  }
+  return weeks;
+}
+function saunaWeekSvg(weeks,goal){
+  const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  const last=weeks.slice(-12);const maxV=Math.max(goal,7,...last.map(w=>w.count));
+  const slot=pW/12,barW=Math.floor(slot*0.6);
+  let out=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`;
+  const gy=T+pH-(goal/maxV)*pH;
+  out+=`<line x1="${L}" y1="${gy}" x2="${W-R}" y2="${gy}" stroke="#6f3f74" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>`;
+  last.forEach((w,i)=>{
+    const x=L+(12-last.length+i)*slot+slot/2;
+    const h=(w.count/maxV)*pH;
+    const met=w.count>=goal;
+    const fill=met?'#2f6f73':(w.done?'var(--user-primary)':'#d0c4d8');
+    out+=`<rect x="${x-barW/2}" y="${T+pH-Math.max(h,1)}" width="${barW}" height="${Math.max(h,1)}" fill="${fill}" rx="2" style="fill:${fill}"/>`;
+    out+=`<text x="${x}" y="${T+pH-Math.max(h,1)-3}" text-anchor="middle" font-size="8" font-weight="700" fill="#6f6277">${w.count}</text>`;
+    const lbl=new Date(w.ws+'T12:00:00').toLocaleDateString('en-US',{month:'numeric',day:'numeric'});
+    out+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="7" fill="#9a8fa1">${lbl}</text>`;
+  });
+  return out+'</svg>';
+}
+function saunaMonthSvg(year){
+  const dates=Array.from(saunaAllDates()).filter(d=>d.startsWith(String(year)));
+  const goal=saunaWeeklyGoal();const MONTHS=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const counts=Array(12).fill(0);dates.forEach(d=>counts[parseInt(d.slice(5,7))-1]++);
+  const startD=new Date(SAUNA_START_DATE+'T12:00:00');
+  const poss=counts.map((c,m)=>{const first=new Date(year,m,1,12),dim=new Date(year,m+1,0).getDate();let days=dim;
+    if(year===startD.getFullYear()&&m<startD.getMonth())return 0;
+    if(year===startD.getFullYear()&&m===startD.getMonth())days=dim-startD.getDate()+1;
+    return Math.round(goal*days/7);});
+  const nowM=year<CUR_YEAR?12:year>CUR_YEAR?-1:new Date().getMonth();
+  const W=320,H=110,L=8,R=8,T=18,B=24,pW=W-L-R,pH=H-T-B;
+  const maxV=Math.max(1,...poss,...counts);const slot=pW/12,barW=Math.floor(slot*0.6);
+  let out=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`;
+  counts.forEach((c,m)=>{
+    const x=L+m*slot+slot/2;const pH2=(poss[m]/maxV)*pH,cH=(c/maxV)*pH;const active=m<=nowM;
+    if(poss[m]>0)out+=`<rect x="${x-barW/2}" y="${T+pH-pH2}" width="${barW}" height="${pH2}" fill="#e6deea" rx="2"/>`;
+    const fill=(poss[m]>0&&c>=poss[m])?'#2f6f73':(active?'var(--user-primary)':'#d0c4d8');
+    if(c>0){out+=`<rect x="${x-barW/2}" y="${T+pH-cH}" width="${barW}" height="${cH}" fill="${fill}" rx="2" style="fill:${fill}"/><text x="${x}" y="${T+pH-4}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">${c}</text>`;}
+    out+=`<text x="${x}" y="${T+pH-Math.max(pH2,cH)-3}" text-anchor="middle" font-size="8" fill="#9a8fa1">${poss[m]||''}</text>`;
+    out+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="${active?'#6f6277':'#c0b8c8'}">${MONTHS[m]}</text>`;
+  });
+  return out+'</svg>';
+}
+function saunaYearSummaryHtml(year,isFinal,isMobile){
+  const weeks=saunaWeeksForYear(year);const goal=saunaWeeklyGoal();
+  const doneWeeks=weeks.filter(w=>w.done);
+  const hit=doneWeeks.filter(w=>w.count>=goal).length;
+  let streak=0;for(let i=doneWeeks.length-1;i>=0;i--){if(doneWeeks[i].count>=goal)streak++;else break;}
+  const cur=weeks.find(w=>!w.done);if(cur&&cur.count>=goal)streak++;
+  const total=Array.from(saunaAllDates()).filter(d=>d.startsWith(String(year))).length;
+  const avg=weeks.length?(total/weeks.length).toFixed(1):'0';
+  const stats=`<div class="bootcamp-stats" style="grid-template-columns:repeat(${isFinal?3:4},1fr)">
+    <div class="bootcamp-stat"><div class="bs-val">${total}</div><div class="bs-lbl">Sessions</div></div>
+    <div class="bootcamp-stat"><div class="bs-val">${avg}</div><div class="bs-lbl">Avg / week</div></div>
+    <div class="bootcamp-stat"><div class="bs-val">${hit}/${doneWeeks.length}</div><div class="bs-lbl">Weeks at goal</div></div>
+    ${isFinal?'':`<div class="bootcamp-stat"><div class="bs-val">${streak}</div><div class="bs-lbl">Week streak</div></div>`}
+  </div>`;
+  const toggle=isFinal?'':`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><button class="pill-btn${saunaMode==='weekly'?' primary':''}" onclick="setSaunaMode('weekly')" style="font-size:11px;padding:4px 10px">Weekly</button><button class="pill-btn${saunaMode==='monthly'?' primary':''}" onclick="setSaunaMode('monthly')" style="font-size:11px;padding:4px 10px">Monthly</button><span style="margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">Goal<button class="pill-btn" onclick="adjustSaunaGoal(-1)" style="font-size:13px;padding:1px 9px">−</button><b style="color:var(--text)">${goal}/wk</b><button class="pill-btn" onclick="adjustSaunaGoal(1)" style="font-size:13px;padding:1px 9px">+</button></span></div>`;
+  const useWeekly=!isFinal&&saunaMode==='weekly';
+  const title=useWeekly?`Last 12 weeks · goal ${goal}/wk`:`Sessions per month · goal ${goal}/wk`;
+  const chart=`<div class="bootcamp-monthly-title">${title}</div>${useWeekly?saunaWeekSvg(weeks,goal):saunaMonthSvg(year)}`;
+  const badge=isFinal?`${hit} of ${doneWeeks.length} weeks`:(streak>0?`${streak}-week streak 🔥`:'Sauna');
+  const inner=`<div class="bootcamp-header"><h3>🔥 Sauna ${year}</h3><span class="bootcamp-pace-badge good">${badge}</span></div>${stats}${toggle}${chart}`;
+  if(isFinal)return`<div class="bootcamp-card" style="margin-bottom:12px">${inner}</div>`;
+  return isMobile?`<div style="padding:14px 16px">${inner}</div>`:`<div class="bootcamp-card">${inner}</div>`;
+}
+function pastSaunaYearsHtml(){
+  const yrs=new Set();saunaAllDates().forEach(d=>{const y=parseInt(d.slice(0,4));if(y<CUR_YEAR)yrs.add(y);});
+  return Array.from(yrs).sort((a,b)=>b-a).map(y=>saunaYearSummaryHtml(y,true,false)).join('');
+}
+
 function renderBootcampGoal(){
+  {const sd=document.getElementById('desktopSaunaCard'),sm=document.getElementById('mobileSaunaCard');if(sd)sd.innerHTML=saunaYearSummaryHtml(CUR_YEAR,false,false);if(sm)sm.innerHTML=saunaYearSummaryHtml(CUR_YEAR,false,true);}
   const dc=document.getElementById('desktopBootcampCard');
   const mc=document.getElementById('mobileBootcampCard');
   const dcPR=document.getElementById('desktopPRCounterCard');
@@ -1120,7 +1217,7 @@ function renderMobileToday(){renderBootcampGoal();const todayPRs=prEntries.filte
 
 // ─── History ──────────────────────────────────────────────────────────────────
 function historyItemsHtml(isMobile=false){if(!entries.length)return'<div style="font-size:13px;color:var(--muted);padding:12px">No entries yet.</div>';const byDate=new Map();sortedDesc().forEach(e=>{if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e);});return Array.from(byDate.entries()).map(([date,dayEntries])=>{const eHtml=dayEntries.map(entry=>{const type=entry.entryType||'morning',icon=type==='morning'?'🌅':type==='sauna'?'🔥':type==='workout'?'🏋️':'🌙',lbl=type==='morning'?'Morning':type==='sauna'?'Sauna':type==='workout'?'Workout':'Bedtime';const m=[];if(activeUser==='Elliott'){if(!isBlank(entry.sleepDuration))m.push(`😴 ${fmtMins(entry.sleepDuration)}`);if(!isBlank(entry.sleepDeep))m.push(`🌑 ${fmtMins(entry.sleepDeep)} deep`);}else{if(!isBlank(entry.sleepScore))m.push(`😴 ${entry.sleepScore}`);if(!isBlank(entry.hrv))m.push(`📉 ${entry.hrv}`);}if(!isBlank(entry.restingHr))m.push(`❤️ ${entry.restingHr}`);if(!isBlank(entry.bodyBattery))m.push(`🔋 ${entry.bodyBattery}`);if(!isBlank(entry.respiration))m.push(`🫁 ${entry.respiration}`);if(!isBlank(entry.pulseOx))m.push(`🩸 ${entry.pulseOx}%`);if(!isBlank(entry.weight))m.push(`⚖️ ${entry.weight}`);if(!isBlank(entry.energy))m.push(`⚡ ${entry.energy}`);if(!isBlank(entry.stress))m.push(`🧠 ${entry.stress}`);if(!isBlank(entry.muscleSoreness))m.push(`💪 ${entry.muscleSoreness}`);if(!isBlank(entry.jointSoreness))m.push(`🦴 ${entry.jointSoreness}`);if(!isBlank(entry.saunaMinutes))m.push(`🔥 ${entry.saunaMinutes}m`);if(!isBlank(entry.saunaTemp))m.push(`🌡️ ${entry.saunaTemp}°F`);if(entry.redLightUsed)m.push('🔴');if(entry.workouts)m.push(`🏃 ${entry.workouts}`);if(!isBlank(entry.cyclingMiles))m.push(`🚴 ${entry.cyclingMiles}mi`);const btns=`<div style="display:flex;gap:6px"><button class="history-btn-edit" onclick="startEdit('${entry.id}')">Edit</button><button class="history-btn-delete" onclick="removeEntry('${entry.id}')">Delete</button></div>`;if(isMobile)return`<div class="mobile-history-entry"><div class="mobile-history-type"><span>${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="mobile-history-metrics history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="mobile-history-note history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;return`<div class="history-entry"><div class="history-entry-head"><span class="history-entry-type">${icon} ${lbl}</span>${btns}</div>${m.length?`<div class="history-metrics">${m.map(x=>`<div class="metric">${x}</div>`).join('')}</div>`:''} ${entry.notes?`<div class="history-note">${escapeHtml(entry.notes)}</div>`:''}</div>`;}).join('');if(isMobile)return`<div class="mobile-history-item"><div class="mobile-history-date">${shortDate(date)}</div>${eHtml}</div>`;return`<div class="history-item"><div class="history-date">${longDate(date)}</div>${eHtml}</div>`;}).join('');}
-function renderHistory(){const py=pastBootcampYearsHtml();document.getElementById('historyList').innerHTML=py+historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=(py?`<div style="padding:12px 16px 0">${py}</div>`:'')+historyItemsHtml(true);}
+function renderHistory(){const py=pastBootcampYearsHtml()+pastSaunaYearsHtml();document.getElementById('historyList').innerHTML=py+historyItemsHtml(false);document.getElementById('mobileHistoryList').innerHTML=(py?`<div style="padding:12px 16px 0">${py}</div>`:'')+historyItemsHtml(true);}
 
 // ─── Charts ───────────────────────────────────────────────────────────────────
 function filterByRange(rows,range){if(range==='all'||!rows.length)return rows;const cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));return rows.filter(r=>new Date(r.date.slice(0,10)+'T12:00:00')>=cutoff);}
