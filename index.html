@@ -383,7 +383,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ══ DESKTOP ══════════════════════════════════════════════════════════════ -->
 <div class="desktop-wrap">
   <div class="desktop-header">
-    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v45</div></div>
+    <div><h1>Sauna Recovery Tracker</h1><div class="version">version v46</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="desktop-user-bar">
         <button class="desktop-user-btn active" data-user="Kelli">Kelli</button>
@@ -728,18 +728,10 @@ const BUILTIN_MOVEMENTS = [
   {name:'Power Clean',category:'Upper Body'},
 ];
 
-function getCustomMovements(){
-  try{
-    const customs=JSON.parse(localStorage.getItem('srt-custom-movements')||'[]');
-    // Strip any custom entries that duplicate a builtin name (case-insensitive) — prevents
-    // accidental shadowing when a user typed a known movement without selecting from dropdown.
-    const builtinNames=new Set(BUILTIN_MOVEMENTS.map(m=>m.name.toLowerCase()));
-    return customs.filter(m=>!builtinNames.has((m.name||'').toLowerCase()));
-  }catch{return[];}
-}
+function getCustomMovements(){try{return JSON.parse(localStorage.getItem('srt-custom-movements')||'[]');}catch{return[];}}
 function saveCustomMovements(arr){localStorage.setItem('srt-custom-movements',JSON.stringify(arr));}
 function getAllMovements(){return[...BUILTIN_MOVEMENTS,...getCustomMovements()].sort((a,b)=>a.name.localeCompare(b.name));}
-function getMovementCategory(name){return getAllMovements().find(m=>m.name.toLowerCase()===(name||'').toLowerCase())?.category||'Core & Other';}
+function getMovementCategory(name){return getAllMovements().find(m=>m.name===name)?.category||'Core & Other';}
 
 // Seed PR entries
 const seedPRs = [
@@ -942,7 +934,7 @@ function desktopTodaySlotHtml(type,title){const icon=type==='morning'?'🌅':typ
 
 // ─── Bootcamp Goal ────────────────────────────────────────────────────────────
 function burnBootcampStats(){
-  const CLOSED=new Set(['2026-11-26','2026-12-25']);
+  const CLOSED=new Set(['2026-11-26','2026-12-25','2026-12-26']);
   const GOAL=250,STRETCH=300;
   const todayD=new Date();todayD.setHours(12,0,0,0);
   function isOpen(d){if(d.getDay()===0)return false;return!CLOSED.has(localDateStr(d));}
@@ -1026,7 +1018,7 @@ function bootcampCardHtml(isMobile){
     <div class="bootcamp-marker" style="left:${goalPct}%"><span class="bootcamp-marker-label">250</span></div>
     <div class="bootcamp-marker" style="left:99%;background:#2f6f73"><span class="bootcamp-marker-label">300</span></div>
   </div>`;
-  const lifetimeCount=allEntries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date>=LIFETIME_START&&!e.bootcampOnDemand&&!e.bootcampAway).length;
+  const lifetimeCount=new Set(allEntries.filter(e=>e.userName==='Kelli'&&e.entryType==='workout'&&e.workouts&&e.workouts.includes('Burn Boot Camp')&&e.date>=LIFETIME_START&&!e.bootcampOnDemand&&!e.bootcampAway).map(e=>e.date)).size;
   const stats=`<div class="bootcamp-stats">
     <div class="bootcamp-stat"><div class="bs-val">${s.attended}</div><div class="bs-lbl">Attended</div></div>
     <div class="bootcamp-stat"><div class="bs-val">${s.needed250>0?s.needed250:'✓'}</div><div class="bs-lbl">Needed for 250</div></div>
@@ -1354,21 +1346,15 @@ function openPRForm(id=null){
 window.openPRForm=openPRForm;
 
 function savePR(){
-  let hiddenVal=document.getElementById('prMovement').value;
+  const hiddenVal=document.getElementById('prMovement').value;
   const inputVal=document.getElementById('prMovementInput').value.trim();
-  // If user typed without selecting from the dropdown, try a case-insensitive match
-  // against all known movements (builtin + custom + past entries) before treating it as new.
-  if(!hiddenVal&&inputVal){
-    const existingMov=getAllMovements().find(m=>m.name.toLowerCase()===inputVal.toLowerCase());
-    if(existingMov)hiddenVal=existingMov.name;
-  }
   let movName='',movCat='Core & Other';
   if(hiddenVal==='__new__'||(!hiddenVal&&inputVal)){
     movName=inputVal;
     movCat=document.getElementById('prNewCategory').value||'Core & Other';
     if(!movName){alert('Enter a movement name.');return;}
     const customs=getCustomMovements();
-    if(!customs.find(m=>m.name.toLowerCase()===movName.toLowerCase())&&!BUILTIN_MOVEMENTS.find(m=>m.name.toLowerCase()===movName.toLowerCase())){customs.push({name:movName,category:movCat});saveCustomMovements(customs);}
+    if(!customs.find(m=>m.name===movName)&&!BUILTIN_MOVEMENTS.find(m=>m.name===movName)){customs.push({name:movName,category:movCat});saveCustomMovements(customs);}
   } else {
     movName=hiddenVal||inputVal;
     movCat=getMovementCategory(movName)||'Core & Other';
